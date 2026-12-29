@@ -252,7 +252,7 @@ pub struct Game {
     )]
     #[serde_as(as = "SometimesMissingHelper<_>")]
     /// team id -> human-friendly runs display -> runs object
-    pub token_earnings: AddedLaterResult<HashMap<String, HashMap<String, serde_json::Value>>>,  // TODO
+    pub token_earnings: AddedLaterResult<HashMap<String, HashMap<String, serde_json::Value>>>, // TODO
     #[serde(
         default = "SometimesMissingHelper::default_result",
         skip_serializing_if = "Result::is_err"

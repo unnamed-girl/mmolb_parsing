@@ -7,8 +7,16 @@ use super::{
     },
     ParsingContext,
 };
-use crate::nom_parsing::shared::{assassination, double_trouble, efflorescences, either_team_emoji, failed_ejection_tail, parse_until_exclamation_point_eof, parse_until_period_eof, side_team, swept_away, temporary_corruption, verify_player_name, verify_team_name, wither, wither_eruption, Error, IResult};
-use crate::parsed_event::{AugmentedWeather, BasicPitcherSwap, ContainResult, TeamEndGameIncome, EndGameIncomeSource, PartyDurabilityLoss, PlacedPlayer, WitherResult, LeagueEndGameIncome};
+use crate::nom_parsing::shared::{
+    assassination, double_trouble, efflorescences, either_team_emoji, failed_ejection_tail,
+    parse_until_exclamation_point_eof, parse_until_period_eof, side_team, swept_away,
+    temporary_corruption, verify_player_name, verify_team_name, wither, wither_eruption, Error,
+    IResult,
+};
+use crate::parsed_event::{
+    AugmentedWeather, BasicPitcherSwap, ContainResult, EndGameIncomeSource, LeagueEndGameIncome,
+    PartyDurabilityLoss, PlacedPlayer, TeamEndGameIncome, WitherResult,
+};
 use crate::{enums::Place, nom_parsing::shared::try_all_consuming_splits_char};
 use crate::{enums::PollenCount, nom_parsing::shared::try_all_consuming_splits_str};
 use crate::{
@@ -32,13 +40,22 @@ use crate::{
     },
     parsed_event::{EmojiPlayer, WeatherConsumptionEvents},
 };
-use nom::{branch::alt, bytes::complete::{tag, take_until}, character::complete::{digit1, u16, u8}, combinator::{all_consuming, cut, fail, opt, rest, value, verify}, error::{context, ParseError}, multi::{many0, many1, separated_list1}, sequence::{delimited, preceded, separated_pair, terminated}, Finish, Parser};
+use nom::bytes::take_while;
+use nom::combinator::map_res;
+use nom::{
+    branch::alt,
+    bytes::complete::{tag, take_until},
+    character::complete::{digit1, u16, u8},
+    combinator::{all_consuming, cut, fail, opt, rest, value, verify},
+    error::{context, ParseError},
+    multi::{many0, many1, separated_list1},
+    sequence::{delimited, preceded, separated_pair, terminated},
+    Finish, Parser,
+};
 use nom::{bytes::complete::take_till, character::complete::u32, error::ErrorKind};
 use nom::{character::complete::space0, sequence::pair};
 use phf::phf_map;
 use std::str::FromStr;
-use nom::bytes::take_while;
-use nom::combinator::map_res;
 
 const OVERRIDES: phf::Map<&'static str, phf::Map<u16, ParsedEventMessage<&'static str>>> =
     phf_map!();
@@ -115,8 +132,12 @@ pub fn parse_event<'parse, 'output: 'parse>(
         EventType::WeatherNoisy => weather_noisy().parse(event.message.as_str()),
         EventType::EndGameTokens => end_game_tokens().parse(&event.message),
         EventType::WeatherPollen => weather_pollen().parse(&event.message),
-        EventType::WeatherSolarEclipseCountdown => weather_solar_eclipse_countdown().parse(&event.message),
-        EventType::WeatherSolarEclipse => weather_solar_eclipse(parsing_context).parse(&event.message),
+        EventType::WeatherSolarEclipseCountdown => {
+            weather_solar_eclipse_countdown().parse(&event.message)
+        }
+        EventType::WeatherSolarEclipse => {
+            weather_solar_eclipse(parsing_context).parse(&event.message)
+        }
         EventType::WeatherJudgment => weather_judgment().parse(&event.message),
     }
     .finish()
@@ -859,7 +880,8 @@ fn field<'parse, 'output: 'parse>(
 
     let reaches_on_fielders_choice_error = all_consuming_sentence_and(
         (
-            parse_terminated(" reaches on a fielder's choice, fielded by ").and_then(verify_player_name),
+            parse_terminated(" reaches on a fielder's choice, fielded by ")
+                .and_then(verify_player_name),
             placed_player_eof,
         ),
         (
@@ -902,7 +924,8 @@ fn field<'parse, 'output: 'parse>(
 
     let reaches_on_fielders_choice_no_out = all_consuming_sentence_and(
         (
-            parse_terminated(" reaches on a fielder's choice, fielded by ").and_then(verify_player_name),
+            parse_terminated(" reaches on a fielder's choice, fielded by ")
+                .and_then(verify_player_name),
             placed_player_eof,
         ),
         (scores_and_advances, opt(ejection(parsing_context))),
@@ -1106,13 +1129,22 @@ fn pitch<'parse, 'output: 'parse>(
         .and(opt(temporary_corruption))
         .and(opt(wither_eruption))
         .map(
-            |(((
+            |(
                 (
-                    ((((assassinations, foul, (batter, strike)), steals), aurora_photos), cheer),
-                    ejection,
+                    (
+                        (
+                            (
+                                (((assassinations, foul, (batter, strike)), steals), aurora_photos),
+                                cheer,
+                            ),
+                            ejection,
+                        ),
+                        wither,
+                    ),
+                    temporary_corruption,
                 ),
-                wither,
-            ), temporary_corruption), wither_eruption)| {
+                wither_eruption,
+            )| {
                 ParsedEventMessage::StrikeOut {
                     foul,
                     batter,
@@ -1143,13 +1175,19 @@ fn pitch<'parse, 'output: 'parse>(
     .and(efflorescences)
     .and(opt(temporary_corruption))
     .map(
-        |((
+        |(
             (
-                (((((batter, (scores, advances)), aurora_photos), cheer), ejection), door_prizes),
-                wither,
+                (
+                    (
+                        ((((batter, (scores, advances)), aurora_photos), cheer), ejection),
+                        door_prizes,
+                    ),
+                    wither,
+                ),
+                efflorescence,
             ),
-            efflorescence,
-        ), temporary_corruption)| ParsedEventMessage::HitByPitch {
+            temporary_corruption,
+        )| ParsedEventMessage::HitByPitch {
             batter,
             scores,
             advances,
@@ -1176,13 +1214,22 @@ fn pitch<'parse, 'output: 'parse>(
         .and(opt(temporary_corruption))
         .and(opt(wither_eruption))
         .map(
-            |(((
+            |(
                 (
-                    ((((assassinations, batter), (scores, advances)), aurora_photos), cheer),
-                    ejection,
+                    (
+                        (
+                            (
+                                (((assassinations, batter), (scores, advances)), aurora_photos),
+                                cheer,
+                            ),
+                            ejection,
+                        ),
+                        wither,
+                    ),
+                    temporary_corruption,
                 ),
-                wither,
-            ), temporary_corruption), wither_eruption)| {
+                wither_eruption,
+            )| {
                 ParsedEventMessage::Walk {
                     batter,
                     scores,
@@ -1210,16 +1257,25 @@ fn pitch<'parse, 'output: 'parse>(
         .and(opt(temporary_corruption))
         .and(opt(wither_eruption))
         .map(
-            |(((
+            |(
                 (
                     (
-                        (((((assassinations, count), steals), aurora_photos), cheer), ejection),
-                        door_prizes,
+                        (
+                            (
+                                (
+                                    ((((assassinations, count), steals), aurora_photos), cheer),
+                                    ejection,
+                                ),
+                                door_prizes,
+                            ),
+                            wither,
+                        ),
+                        efflorescence,
                     ),
-                    wither,
+                    temporary_corruption,
                 ),
-                efflorescence,
-            ), temporary_corruption), wither_eruption)| ParsedEventMessage::Ball {
+                wither_eruption,
+            )| ParsedEventMessage::Ball {
                 steals,
                 count,
                 cheer,
@@ -1250,25 +1306,34 @@ fn pitch<'parse, 'output: 'parse>(
         .and(opt(temporary_corruption))
         .and(opt(wither_eruption))
         .map(
-            |(((
+            |(
                 (
                     (
                         (
                             (
                                 (
-                                    ((assassinations, strike), (count, surprise_strike, steals)),
-                                    aurora_photos,
+                                    (
+                                        (
+                                            (
+                                                (assassinations, strike),
+                                                (count, surprise_strike, steals),
+                                            ),
+                                            aurora_photos,
+                                        ),
+                                        cheer,
+                                    ),
+                                    ejection,
                                 ),
-                                cheer,
+                                door_prizes,
                             ),
-                            ejection,
+                            wither,
                         ),
-                        door_prizes,
+                        efflorescence,
                     ),
-                    wither,
+                    temporary_corruption,
                 ),
-                efflorescence,
-            ), temporary_corruption), wither_eruption)| ParsedEventMessage::Strike {
+                wither_eruption,
+            )| ParsedEventMessage::Strike {
                 strike,
                 steals,
                 count,
@@ -1297,16 +1362,22 @@ fn pitch<'parse, 'output: 'parse>(
         .and(opt(temporary_corruption))
         .and(opt(wither_eruption))
         .map(
-            |(((
+            |(
                 (
                     (
-                        (((((assassinations, foul), count), steals), aurora_photos), cheer),
-                        door_prizes,
+                        (
+                            (
+                                (((((assassinations, foul), count), steals), aurora_photos), cheer),
+                                door_prizes,
+                            ),
+                            wither,
+                        ),
+                        efflorescence,
                     ),
-                    wither,
+                    temporary_corruption,
                 ),
-                efflorescence,
-            ), temporary_corruption), wither_eruption) | ParsedEventMessage::Foul {
+                wither_eruption,
+            )| ParsedEventMessage::Foul {
                 foul,
                 steals,
                 count,
@@ -1795,8 +1866,9 @@ fn wither_contain<'parse, 'output: 'parse>(
         let (input, contained_player_name) = parse_terminated(". They were replaced by ")
             .and_then(verify_player_name)
             .parse(input)?;
-        let (input, replacement_player_name) =
-            parse_until_period_eof.and_then(verify_player_name).parse(input)?;
+        let (input, replacement_player_name) = parse_until_period_eof
+            .and_then(verify_player_name)
+            .parse(input)?;
 
         Ok((
             input,
@@ -2208,41 +2280,77 @@ fn end_game_tokens_source(input: &str) -> IResult<'_, &str, EndGameIncomeSource<
     // Each plural must be before the corresponding singular
     alt((
         // "Run(s) under the Law" must be before "Run(s)"
-        (u32, preceded(tag(" Runs under the Law in inning "), u32)).map(|(amount, inning)| EndGameIncomeSource::RunsUnderTheLaw { runs: amount, inning }),
-        (u32, preceded(tag(" Run under the Law in inning "), u32)).map(|(amount, inning)| EndGameIncomeSource::RunsUnderTheLaw { runs: amount, inning }),
+        (u32, preceded(tag(" Runs under the Law in inning "), u32)).map(|(amount, inning)| {
+            EndGameIncomeSource::RunsUnderTheLaw {
+                runs: amount,
+                inning,
+            }
+        }),
+        (u32, preceded(tag(" Run under the Law in inning "), u32)).map(|(amount, inning)| {
+            EndGameIncomeSource::RunsUnderTheLaw {
+                runs: amount,
+                inning,
+            }
+        }),
         // "Run(s) scored on hits" must be before "Run(s)"
-        (u32, tag(" Runs scored on hits")).map(|(amount, _)| EndGameIncomeSource::RunsScoredOnHits { runs: amount }),
-        (u32, tag(" Run scored on a hit")).map(|(amount, _)| EndGameIncomeSource::RunsScoredOnHits { runs: amount }),
+        (u32, tag(" Runs scored on hits"))
+            .map(|(amount, _)| EndGameIncomeSource::RunsScoredOnHits { runs: amount }),
+        (u32, tag(" Run scored on a hit"))
+            .map(|(amount, _)| EndGameIncomeSource::RunsScoredOnHits { runs: amount }),
         (u32, tag(" Runs")).map(|(amount, _)| EndGameIncomeSource::Runs { runs: amount }),
         (u32, tag(" Run")).map(|(amount, _)| EndGameIncomeSource::Runs { runs: amount }),
-        (u32, tag(" Strikeouts")).map(|(amount, _)| EndGameIncomeSource::Strikeouts { strikeouts: amount }),
-        (u32, tag(" Strikeout")).map(|(amount, _)| EndGameIncomeSource::Strikeouts { strikeouts: amount }),
-        (u32, tag(" Wither eruptions")).map(|(amount, _)| EndGameIncomeSource::WitherEruption { eruptions: amount }),
-        (u32, tag(" Wither eruption")).map(|(amount, _)| EndGameIncomeSource::WitherEruption { eruptions: amount }),
-        (u32, tag(" Consumption Contests")).map(|(amount, _)| EndGameIncomeSource::ConsumptionContest { contests: amount }),
-        (u32, tag(" Consumption Contest")).map(|(amount, _)| EndGameIncomeSource::ConsumptionContest { contests: amount }),
-        ((parse_terminated(" and "), u32), tag(" total Runs")).map(|((weather_name, amount), _)| EndGameIncomeSource::WeatherAndRuns { weather_name, runs: amount }),
+        (u32, tag(" Strikeouts"))
+            .map(|(amount, _)| EndGameIncomeSource::Strikeouts { strikeouts: amount }),
+        (u32, tag(" Strikeout"))
+            .map(|(amount, _)| EndGameIncomeSource::Strikeouts { strikeouts: amount }),
+        (u32, tag(" Wither eruptions"))
+            .map(|(amount, _)| EndGameIncomeSource::WitherEruption { eruptions: amount }),
+        (u32, tag(" Wither eruption"))
+            .map(|(amount, _)| EndGameIncomeSource::WitherEruption { eruptions: amount }),
+        (u32, tag(" Consumption Contests"))
+            .map(|(amount, _)| EndGameIncomeSource::ConsumptionContest { contests: amount }),
+        (u32, tag(" Consumption Contest"))
+            .map(|(amount, _)| EndGameIncomeSource::ConsumptionContest { contests: amount }),
+        ((parse_terminated(" and "), u32), tag(" total Runs")).map(
+            |((weather_name, amount), _)| EndGameIncomeSource::WeatherAndRuns {
+                weather_name,
+                runs: amount,
+            },
+        ),
         // This isn't pluralized properly as of s18d4 but we may as well support it if it's ever fixed
-        ((parse_terminated(" and "), u32), tag(" total Run")).map(|((weather_name, amount), _)| EndGameIncomeSource::WeatherAndRuns { weather_name, runs: amount }),
-        (u32, tag(" Double Plays")).map(|(amount, _)| EndGameIncomeSource::DoublePlays { double_plays: amount }),
-        (u32, tag(" Double Play")).map(|(amount, _)| EndGameIncomeSource::DoublePlays { double_plays: amount }),
+        ((parse_terminated(" and "), u32), tag(" total Run")).map(|((weather_name, amount), _)| {
+            EndGameIncomeSource::WeatherAndRuns {
+                weather_name,
+                runs: amount,
+            }
+        }),
+        (u32, tag(" Double Plays")).map(|(amount, _)| EndGameIncomeSource::DoublePlays {
+            double_plays: amount,
+        }),
+        (u32, tag(" Double Play")).map(|(amount, _)| EndGameIncomeSource::DoublePlays {
+            double_plays: amount,
+        }),
         (u32, tag(" Parties")).map(|(amount, _)| EndGameIncomeSource::Party { parties: amount }),
         (u32, tag(" Party")).map(|(amount, _)| EndGameIncomeSource::Party { parties: amount }),
-        (u32, tag(" Players swept away in Flood")).map(|(amount, _)| EndGameIncomeSource::Flood { players_swept: amount }),
-        (u32, tag(" Player swept away in Flood")).map(|(amount, _)| EndGameIncomeSource::Flood { players_swept: amount }),
-    )).parse(input)
+        (u32, tag(" Players swept away in Flood")).map(|(amount, _)| EndGameIncomeSource::Flood {
+            players_swept: amount,
+        }),
+        (u32, tag(" Player swept away in Flood")).map(|(amount, _)| EndGameIncomeSource::Flood {
+            players_swept: amount,
+        }),
+    ))
+    .parse(input)
 }
 
 fn u32_separated(input: &str) -> IResult<'_, &str, u32> {
     map_res(
         take_while(|c: char| c.is_numeric() || c == ','),
         |s: &str| s.replace(',', "").parse::<u32>(),
-    ).parse(input)
+    )
+    .parse(input)
 }
 
-pub fn end_game_tokens_to_team_s18(
-    input: &str,
-) -> IResult<'_, &str, TeamEndGameIncome<&str>> {
+pub fn end_game_tokens_to_team_s18(input: &str) -> IResult<'_, &str, TeamEndGameIncome<&str>> {
     let (input, emoji_team) = parse_terminated(" earned ").parse(input)?;
     let (_, team) = emoji_team_eof(emoji_team)?;
     let (input, tokens) = u32_separated.parse(input)?;
@@ -2261,9 +2369,7 @@ pub fn end_game_tokens_to_team_s18(
 }
 
 // This also parses the <br> that separates it from the other earnings
-pub fn end_game_tokens_to_league_s18(
-    input: &str,
-) -> IResult<'_, &str, LeagueEndGameIncome<&str>> {
+pub fn end_game_tokens_to_league_s18(input: &str) -> IResult<'_, &str, LeagueEndGameIncome<&str>> {
     let (input, _) = tag("<br>The ").parse(input)?;
     let (input, league_name) = parse_terminated(" Silver Spire Lottery earned ").parse(input)?;
     let (input, tokens) = u32_separated.parse(input)?;
@@ -2280,8 +2386,16 @@ pub fn end_game_tokens_to_league_s18(
 
 pub fn end_game_tokens_s18(
     input: &str,
-) -> IResult<'_, &str, (Vec<TeamEndGameIncome<&str>>, Option<LeagueEndGameIncome<&str>>)> {
-    let (input, to_team) = separated_list1(tag("<br>"), end_game_tokens_to_team_s18).parse(input)?;
+) -> IResult<
+    '_,
+    &str,
+    (
+        Vec<TeamEndGameIncome<&str>>,
+        Option<LeagueEndGameIncome<&str>>,
+    ),
+> {
+    let (input, to_team) =
+        separated_list1(tag("<br>"), end_game_tokens_to_team_s18).parse(input)?;
     let (input, to_league) = opt(end_game_tokens_to_league_s18).parse(input)?;
 
     Ok((input, (to_team, to_league)))
@@ -2289,18 +2403,27 @@ pub fn end_game_tokens_s18(
 
 fn end_game_tokens<'parse, 'output: 'parse>(
 ) -> impl MyParser<'output, ParsedEventMessage<&'output str>> + 'parse {
-    context("End game tokens", alt((
-        end_game_tokens_s13.map(|(winning_team, winning_team_income, losing_team, losing_team_income)| {
-            ParsedEventMessage::EndGameIncome {
-                winning_team,
-                winning_team_income,
-                losing_team,
-                losing_team_income,
-            }
-        }),
-        end_game_tokens_s18
-            .map(|(to_teams, to_league)| ParsedEventMessage::SourcedEndGameIncome { to_teams, to_league }),
-    )))
+    context(
+        "End game tokens",
+        alt((
+            end_game_tokens_s13.map(
+                |(winning_team, winning_team_income, losing_team, losing_team_income)| {
+                    ParsedEventMessage::EndGameIncome {
+                        winning_team,
+                        winning_team_income,
+                        losing_team,
+                        losing_team_income,
+                    }
+                },
+            ),
+            end_game_tokens_s18.map(|(to_teams, to_league)| {
+                ParsedEventMessage::SourcedEndGameIncome {
+                    to_teams,
+                    to_league,
+                }
+            }),
+        )),
+    )
 }
 
 fn weather_pollen<'parse, 'output: 'parse>(
@@ -2335,7 +2458,12 @@ fn weather_solar_eclipse_countdown<'parse, 'output: 'parse>(
     let f = |input| {
         let (input, _) = tag("⚫ The Solar Eclipse will reach Totality in ").parse(input)?;
         let (input, seconds_until_totality) = u32.parse(input)?;
-        let (input, _) = tag(if seconds_until_totality == 1 { " second" } else { " seconds" }).parse(input)?;
+        let (input, _) = tag(if seconds_until_totality == 1 {
+            " second"
+        } else {
+            " seconds"
+        })
+        .parse(input)?;
 
         Ok((
             input,
@@ -2352,25 +2480,38 @@ fn weather_solar_eclipse<'parse, 'output: 'parse>(
     parsing_context: &'parse ParsingContext<'parse>,
 ) -> impl MyParser<'output, ParsedEventMessage<&'output str>> + 'parse {
     let loom = |input| {
-        let (input, _) = tag("⚫ The Solar Eclipse looms overhead. Players stop to gaze.").parse(input)?;
+        let (input, _) =
+            tag("⚫ The Solar Eclipse looms overhead. Players stop to gaze.").parse(input)?;
         Ok((input, ParsedEventMessage::SolarEclipseLooms))
     };
 
     let look = |input| {
-        let (input, player_emoji_name) = parse_terminated(" looked at the Solar Eclipse for ").parse(input)?;
+        let (input, player_emoji_name) =
+            parse_terminated(" looked at the Solar Eclipse for ").parse(input)?;
         let (_, player) = either_team_emoji_player_eof(parsing_context).parse(player_emoji_name)?;
         let (input, seconds_looked) = u32.parse(input)?;
-        let (input, _) = tag(if seconds_looked == 1 { " second." } else { " seconds." }).parse(input)?;
-        Ok((input, ParsedEventMessage::SolarEclipsePlayerLooked {
-            player,
-            seconds_looked,
-        }))
+        let (input, _) = tag(if seconds_looked == 1 {
+            " second."
+        } else {
+            " seconds."
+        })
+        .parse(input)?;
+        Ok((
+            input,
+            ParsedEventMessage::SolarEclipsePlayerLooked {
+                player,
+                seconds_looked,
+            },
+        ))
     };
 
     let eclipsed = |input| {
         let (input, player_emoji_name) = parse_terminated(" was ⚫ Eclipsed!").parse(input)?;
         let (_, player) = either_team_emoji_player_eof(parsing_context).parse(player_emoji_name)?;
-        Ok((input, ParsedEventMessage::SolarEclipsePlayerEclipsed { player }))
+        Ok((
+            input,
+            ParsedEventMessage::SolarEclipsePlayerEclipsed { player },
+        ))
     };
 
     context("Weather SolarEclipse", alt((loom, look, eclipsed)))
@@ -2381,9 +2522,7 @@ fn weather_judgment<'parse, 'output: 'parse>(
     context("Weather Judgment", |input| {
         let (input, _) = tag("ROBO-UMP: \"LAW: ").parse(input)?;
         let (input, law) = parse_terminated(".\"").parse(input)?;
-        Ok((input, ParsedEventMessage::JudgmentLaw {
-            law,
-        }))
+        Ok((input, ParsedEventMessage::JudgmentLaw { law }))
     })
 }
 
@@ -2536,7 +2675,10 @@ mod test {
 
     #[test]
     fn stanley_demir_i() {
-        assert_eq!(verify_player_name("Stanley Demir I"), Ok(("", "Stanley Demir I")))
+        assert_eq!(
+            verify_player_name("Stanley Demir I"),
+            Ok(("", "Stanley Demir I"))
+        )
     }
 
     #[test]

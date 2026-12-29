@@ -566,15 +566,12 @@ pub(super) fn placed_player_eof(input: &str) -> IResult<'_, &str, PlacedPlayer<&
 /// This is important because we have events of the form "... [NAME]. [NAME] ..."
 /// make it impossible in the general case to distinguish between the two names (because names can have periods and multiple words in them).
 pub(super) fn verify_team_name(input: &str) -> IResult<'_, &str, &str> {
-    verify(rest, |name: &str|
-        name_requirements_common(&name)
-    )
-    .parse(input)
+    verify(rest, |name: &str| name_requirements_common(name)).parse(input)
 }
 
 pub(super) fn verify_player_name(input: &str) -> IResult<'_, &str, &str> {
     verify(rest, |name: &str|
-        name_requirements_common(&name) &&
+        name_requirements_common(name) &&
         // If your name contains "and ", it must be followed by "Friends" or "Joe"
         //
         // In order to disambiguate "Christine and Joe II and Mollie Delgado"
@@ -906,7 +903,8 @@ pub(super) fn aurora_players<'parse, 'output: 'parse>(
         let (input, first_team_emoji) = tag(first.emoji).parse(input)?;
         let (input, _) = tag(" ").parse(input)?;
 
-        let (input, players_str) = parse_terminated(" snapped photos of the aurora.").parse(input)?;
+        let (input, players_str) =
+            parse_terminated(" snapped photos of the aurora.").parse(input)?;
         let (_, output) = try_all_consuming_splits_str(
             " and ",
             |first_player| placed_player_eof(first_player),
@@ -1934,9 +1932,12 @@ pub(super) fn team_emoji_player_eof<'parse, 'output>(
     parsing_context: &'parse ParsingContext<'parse>,
 ) -> impl MyParser<'output, EmojiPlayer<&'output str>> + 'parse {
     move |input| {
-        let (input, (emoji, name)) =
-            separated_pair(team_emoji(side, parsing_context), tag(" "), verify_team_name)
-                .parse(input)?;
+        let (input, (emoji, name)) = separated_pair(
+            team_emoji(side, parsing_context),
+            tag(" "),
+            verify_team_name,
+        )
+        .parse(input)?;
 
         Ok((input, EmojiPlayer { emoji, name }))
     }
@@ -1946,9 +1947,12 @@ pub(super) fn either_team_emoji_player_eof<'parse, 'output>(
     parsing_context: &'parse ParsingContext<'parse>,
 ) -> impl MyParser<'output, EmojiPlayer<&'output str>> + 'parse {
     move |input| {
-        let (input, (emoji, name)) =
-            separated_pair(either_team_emoji(parsing_context), tag(" "), verify_player_name)
-                .parse(input)?;
+        let (input, (emoji, name)) = separated_pair(
+            either_team_emoji(parsing_context),
+            tag(" "),
+            verify_player_name,
+        )
+        .parse(input)?;
 
         Ok((input, EmojiPlayer { emoji, name }))
     }
@@ -2010,8 +2014,11 @@ pub(super) fn player_retired(input: &str) -> IResult<'_, &str, &str> {
     Ok((input, player_name))
 }
 
-pub(super) fn player_reborn_with_new_purpose(input: &str) -> IResult<'_, &str, (&str, [Attribute; 3])> {
-    let (input, player_name) = parse_terminated(" died and was Reborn with a new purpose: ").parse(input)?;
+pub(super) fn player_reborn_with_new_purpose(
+    input: &str,
+) -> IResult<'_, &str, (&str, [Attribute; 3])> {
+    let (input, player_name) =
+        parse_terminated(" died and was Reborn with a new purpose: ").parse(input)?;
 
     let (input, attr1) = try_from_word.parse(input)?;
     let (input, _) = tag(", ").parse(input)?;
@@ -2069,7 +2076,8 @@ mod test {
         enums::{BaseNameVariant, Day, FairBallType, TopBottom},
         nom_parsing::{
             shared::{
-                delivery, emoji, out, parse_and, try_from_word, try_from_words_m_n, verify_player_name,
+                delivery, emoji, out, parse_and, try_from_word, try_from_words_m_n,
+                verify_player_name,
             },
             ParsingContext,
         },

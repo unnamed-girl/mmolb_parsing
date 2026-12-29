@@ -1,11 +1,8 @@
 use std::fmt::Display;
 
-use itertools::Itertools;
-use serde::{Deserialize, Serialize};
-use serde_with::serde_as;
 use crate::enums::{BenchSlot, PositionType, Slot, WithNumberSign};
 use crate::feed_event::{AttributeChange, GreaterAugment};
-use crate::parsed_event::{EmojiPlayer, EmojiTeam, TeamEndGameIncome, GrowAttributeChange, Item};
+use crate::parsed_event::{EmojiPlayer, EmojiTeam, GrowAttributeChange, Item, TeamEndGameIncome};
 use crate::{
     enums::{Attribute, FeedEventType, ModificationType},
     feed_event::{
@@ -15,6 +12,9 @@ use crate::{
     game_time::{Breakpoints, Timestamp},
     utils::extra_fields_deserialize,
 };
+use itertools::Itertools;
+use serde::{Deserialize, Serialize};
+use serde_with::serde_as;
 
 pub use crate::nom_parsing::parse_team_feed_event::parse_team_feed_event;
 

@@ -1,6 +1,16 @@
-use super::shared::{augment_event, augmented_roster_group, bulk_immunized, emoji, emoji_team_eof, emoji_team_eof_maybe_no_space, feed_event_consumption_contest_specific, feed_event_contained, feed_event_delivery_discarded, feed_event_door_prize, feed_event_equipped_door_prize, feed_event_party, feed_event_wither, named_greater_swap, parse_until_period_eof, player_eclipsed, player_positions_swapped, player_reborn_with_lesser_durability, player_reborn_with_new_purpose, player_reflected, player_retired, player_trained, players_election_swapped, purified, restyle, team_election_purified, training, verify_player_name, verify_team_name, Error, IResult};
+use super::shared::{
+    augment_event, augmented_roster_group, bulk_immunized, emoji, emoji_team_eof,
+    emoji_team_eof_maybe_no_space, feed_event_consumption_contest_specific, feed_event_contained,
+    feed_event_delivery_discarded, feed_event_door_prize, feed_event_equipped_door_prize,
+    feed_event_party, feed_event_wither, named_greater_swap, parse_until_period_eof,
+    player_eclipsed, player_positions_swapped, player_reborn_with_lesser_durability,
+    player_reborn_with_new_purpose, player_reflected, player_retired, player_trained,
+    players_election_swapped, purified, restyle, team_election_purified, training,
+    verify_player_name, verify_team_name, Error, IResult,
+};
 use crate::enums::{PositionType, Slot};
 use crate::feed_event::{AttributeChange, GreaterAugment};
+use crate::nom_parsing::parse::end_game_tokens_to_team_s18;
 use crate::nom_parsing::shared::{
     active_slot, falling_star, feed_event_effloresce, feed_event_efflorescence_growth, grow,
     parse_until_exclamation_point_eof, player_moved, player_relegated,
@@ -31,7 +41,6 @@ use nom::{
     sequence::{delimited, preceded, separated_pair, terminated},
     Finish, Parser,
 };
-use crate::nom_parsing::parse::end_game_tokens_to_team_s18;
 
 trait TeamFeedEventParser<'output>:
     Parser<&'output str, Output = ParsedTeamFeedEventText<&'output str>, Error = Error<'output>>
@@ -302,10 +311,10 @@ fn prosperous<'output>() -> impl TeamFeedEventParser<'output> {
 fn release<'output>(_event: &'output FeedEvent) -> impl TeamFeedEventParser<'output> {
     context(
         "Release Feed Event",
-        alt(
-            (preceded(tag("Released by the "), sentence_eof(verify_team_name))
-                .map(|team| ParsedTeamFeedEventText::Released { team }),),
-        ),
+        alt((
+            preceded(tag("Released by the "), sentence_eof(verify_team_name))
+                .map(|team| ParsedTeamFeedEventText::Released { team }),
+        )),
     )
 }
 
@@ -833,8 +842,11 @@ fn take_the_plate<'output>() -> impl TeamFeedEventParser<'output> {
 }
 
 fn swap_places<'output>() -> impl TeamFeedEventParser<'output> {
-    sentence_eof((parse_terminated(" swapped places with "), verify_player_name))
-        .map(|(team_one, team_two)| ParsedTeamFeedEventText::SwapPlaces { team_one, team_two })
+    sentence_eof((
+        parse_terminated(" swapped places with "),
+        verify_player_name,
+    ))
+    .map(|(team_one, team_two)| ParsedTeamFeedEventText::SwapPlaces { team_one, team_two })
 }
 
 fn modification_augment<'output>() -> impl TeamFeedEventParser<'output> {
@@ -1034,10 +1046,18 @@ fn rebirth<'output>() -> impl TeamFeedEventParser<'output> {
     context(
         "Rebirth Feed Event",
         alt((
-            player_reborn_with_new_purpose
-                .map(|(player_name, new_purpose)| ParsedTeamFeedEventText::PlayerRebornWithNewPurpose { player_name, new_purpose }),
-            player_reborn_with_lesser_durability
-                .map(|(player_name, durability)| ParsedTeamFeedEventText::PlayerRebornWithLesserDurability { player_name, durability }),
+            player_reborn_with_new_purpose.map(|(player_name, new_purpose)| {
+                ParsedTeamFeedEventText::PlayerRebornWithNewPurpose {
+                    player_name,
+                    new_purpose,
+                }
+            }),
+            player_reborn_with_lesser_durability.map(|(player_name, durability)| {
+                ParsedTeamFeedEventText::PlayerRebornWithLesserDurability {
+                    player_name,
+                    durability,
+                }
+            }),
             fail(),
         )),
     )
@@ -1047,8 +1067,7 @@ fn modification<'output>() -> impl TeamFeedEventParser<'output> {
     context(
         "Modification Feed Event",
         alt((
-            player_eclipsed
-                .map(|player| ParsedTeamFeedEventText::PlayerEclipsed { player }),
+            player_eclipsed.map(|player| ParsedTeamFeedEventText::PlayerEclipsed { player }),
             fail(),
         )),
     )

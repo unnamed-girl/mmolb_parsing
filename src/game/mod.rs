@@ -18,10 +18,10 @@ pub(crate) mod event;
 pub(crate) mod game;
 pub(crate) mod weather;
 
+use crate::player::Modification;
 pub use event::Event;
 pub use game::Game;
 pub use weather::Weather;
-use crate::player::Modification;
 
 #[serde_as]
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -49,9 +49,10 @@ impl EventBatter<String> {
             avg: self.avg,
             bats: self.bats,
             name: self.name.map_as_str(),
-            temporary_modifications: self.temporary_modifications.as_ref().map(|mods| {
-                mods.iter().map(|m| m.map_as_str()).collect()
-            }),
+            temporary_modifications: self
+                .temporary_modifications
+                .as_ref()
+                .map(|mods| mods.iter().map(|m| m.map_as_str()).collect()),
             extra_fields: self.extra_fields.clone(),
         }
     }
@@ -83,9 +84,10 @@ impl EventPitcher<String> {
             era: self.era,
             throws: self.throws,
             name: self.name.map_as_str(),
-            temporary_modifications: self.temporary_modifications.as_ref().map(|mods| {
-                mods.iter().map(|m| m.map_as_str()).collect()
-            }),
+            temporary_modifications: self
+                .temporary_modifications
+                .as_ref()
+                .map(|mods| mods.iter().map(|m| m.map_as_str()).collect()),
             extra_fields: self.extra_fields.clone(),
         }
     }

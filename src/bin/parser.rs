@@ -16,15 +16,15 @@ use std::{
     path::Path,
 };
 
+use mmolb_parsing::feed_event::FeedEvent;
 use mmolb_parsing::parsed_event::{ContainResult, PartyDurabilityLoss, WitherResult};
+use mmolb_parsing::player_feed::ParsedPlayerFeedEventText;
+use mmolb_parsing::team_feed::ParsedTeamFeedEventText;
 use mmolb_parsing::time::Time;
 use reqwest::blocking::Client;
 use strum::IntoDiscriminant;
 use tracing::{info, span::EnteredSpan, Level};
 use tracing_subscriber::{fmt::writer::MakeWriterExt, layer::SubscriberExt};
-use mmolb_parsing::feed_event::FeedEvent;
-use mmolb_parsing::player_feed::ParsedPlayerFeedEventText;
-use mmolb_parsing::team_feed::ParsedTeamFeedEventText;
 
 #[derive(Serialize, Deserialize)]
 pub struct FreeCashewResponse<T> {
@@ -297,7 +297,8 @@ fn main() {
             format!("{endpoint}?kind={kind}&id={id}")
         };
 
-        let json_str = client.get(url)
+        let json_str = client
+            .get(url)
             .send()
             .unwrap()
             .error_for_status()
@@ -306,17 +307,26 @@ fn main() {
             .unwrap();
         let des = &mut serde_json::Deserializer::from_str(&json_str);
         let entities_obj = if args.kind.is_single_feed_event() {
-            let entities_obj: FreeCashewResponse<FeedEventResponse<Box<serde_json::value::RawValue>>> =
-                serde_path_to_error::deserialize(des).unwrap();
+            let entities_obj: FreeCashewResponse<
+                FeedEventResponse<Box<serde_json::value::RawValue>>,
+            > = serde_path_to_error::deserialize(des).unwrap();
             FreeCashewResponse {
-                items: entities_obj.items.into_iter().map(|e| EitherResponse::FeedEvent(e)).collect(),
+                items: entities_obj
+                    .items
+                    .into_iter()
+                    .map(|e| EitherResponse::FeedEvent(e))
+                    .collect(),
                 next_page: entities_obj.next_page,
             }
         } else {
             let entities_obj: FreeCashewResponse<EntityResponse<Box<serde_json::value::RawValue>>> =
                 serde_path_to_error::deserialize(des).unwrap();
             FreeCashewResponse {
-                items: entities_obj.items.into_iter().map(|e| EitherResponse::Entity(e)).collect(),
+                items: entities_obj
+                    .items
+                    .into_iter()
+                    .map(|e| EitherResponse::Entity(e))
+                    .collect(),
                 next_page: entities_obj.next_page,
             }
         };
@@ -426,12 +436,8 @@ fn ingest<T: for<'a> Deserialize<'a> + Serialize>(
     ) -> EnteredSpan,
 ) {
     let (entity_id, valid_from, data) = match &response {
-        EitherResponse::Entity(e) => {
-            (&e.entity_id, &e.valid_from, e.data.as_ref())
-        }
-        EitherResponse::FeedEvent(e) => {
-            (&e.event_id, &e.timestamp, e.data.as_ref())
-        }
+        EitherResponse::Entity(e) => (&e.entity_id, &e.valid_from, e.data.as_ref()),
+        EitherResponse::FeedEvent(e) => (&e.event_id, &e.timestamp, e.data.as_ref()),
     };
 
     let _ingest_guard = tracing::span!(
@@ -760,7 +766,9 @@ fn team_feed_inner(
     let _team_feed_span_guard = tracing::span!(Level::INFO, "Team Feed").entered();
 
     let EitherResponse::Entity(response) = response else {
-        tracing::error!("Team feed response must be an Entity. (Note: Team feed is different from team event)");
+        tracing::error!(
+            "Team feed response must be an Entity. (Note: Team feed is different from team event)"
+        );
         return _team_feed_span_guard;
     };
 
@@ -826,9 +834,7 @@ fn team_event_inner(
 
     let parsed_text = parse_team_feed_event(&event);
     if let ParsedTeamFeedEventText::ParseError { error, text: _ } = &parsed_text {
-        tracing::error!(
-            "Feed event parse failed: {error:?}"
-        )
+        tracing::error!("Feed event parse failed: {error:?}")
     }
 
     if tracing::enabled!(Level::WARN) {
@@ -872,9 +878,7 @@ fn player_event_inner(
 
     let parsed_text = parse_player_feed_event(&event);
     if let ParsedPlayerFeedEventText::ParseError { error, text: _ } = &parsed_text {
-        tracing::error!(
-            "Feed event parse failed: {error:?}"
-        )
+        tracing::error!("Feed event parse failed: {error:?}")
     }
     if tracing::enabled!(Level::WARN) {
         let unparsed = parsed_text.unparse(&event);

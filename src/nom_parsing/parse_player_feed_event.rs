@@ -1,4 +1,14 @@
-use super::shared::{augment_event, boon_recombobulated, election_applied_level_ups, falling_star, feed_event_contained, feed_event_door_prize, feed_event_effloresce, feed_event_efflorescence_growth, feed_event_equipped_door_prize, feed_event_party, feed_event_resumed_processing, feed_event_wither, grow, lesser_boon, named_greater_swap, player_eclipsed, player_greater_augment_mod, player_moved, player_positions_swapped, player_reborn_with_lesser_durability, player_reborn_with_new_purpose, player_reflected, player_relegated, player_renamed, player_retired, player_trained, players_became_friends, players_election_swapped, purified, restyle, verify_player_name, verify_team_name, Error, IResult};
+use super::shared::{
+    augment_event, boon_recombobulated, election_applied_level_ups, falling_star,
+    feed_event_contained, feed_event_door_prize, feed_event_effloresce,
+    feed_event_efflorescence_growth, feed_event_equipped_door_prize, feed_event_party,
+    feed_event_resumed_processing, feed_event_wither, grow, lesser_boon, named_greater_swap,
+    player_eclipsed, player_greater_augment_mod, player_moved, player_positions_swapped,
+    player_reborn_with_lesser_durability, player_reborn_with_new_purpose, player_reflected,
+    player_relegated, player_renamed, player_retired, player_trained, players_became_friends,
+    players_election_swapped, purified, restyle, verify_player_name, verify_team_name, Error,
+    IResult,
+};
 use crate::enums::DurabilityType;
 use crate::feed_event::PlayerGreaterAugment;
 use crate::{
@@ -199,10 +209,10 @@ fn augment<'output>(event: &'output FeedEvent) -> impl PlayerFeedEventParser<'ou
 fn release<'output>(_event: &'output FeedEvent) -> impl PlayerFeedEventParser<'output> {
     context(
         "Release Feed Event",
-        alt(
-            (preceded(tag("Released by the "), sentence_eof(verify_team_name))
-                .map(|team| ParsedPlayerFeedEventText::Released { team }),),
-        ),
+        alt((
+            preceded(tag("Released by the "), sentence_eof(verify_team_name))
+                .map(|team| ParsedPlayerFeedEventText::Released { team }),
+        )),
     )
 }
 
@@ -443,7 +453,11 @@ fn take_the_plate<'output>() -> impl PlayerFeedEventParser<'output> {
 }
 
 fn swap_places<'output>() -> impl PlayerFeedEventParser<'output> {
-    sentence_eof((parse_terminated(" swapped places with "), verify_player_name)).map(
+    sentence_eof((
+        parse_terminated(" swapped places with "),
+        verify_player_name,
+    ))
+    .map(
         |(player_one, player_two)| ParsedPlayerFeedEventText::SwapPlaces {
             player_one,
             player_two,
@@ -763,10 +777,18 @@ fn rebirth(_event: &'_ FeedEvent) -> impl PlayerFeedEventParser<'_> {
     context(
         "Rebirth Feed Event",
         alt((
-            player_reborn_with_new_purpose
-                .map(|(player_name, new_purpose)| ParsedPlayerFeedEventText::PlayerRebornWithNewPurpose { player_name, new_purpose }),
-            player_reborn_with_lesser_durability
-                .map(|(player_name, durability)| ParsedPlayerFeedEventText::PlayerRebornWithLesserDurability { player_name, durability }),
+            player_reborn_with_new_purpose.map(|(player_name, new_purpose)| {
+                ParsedPlayerFeedEventText::PlayerRebornWithNewPurpose {
+                    player_name,
+                    new_purpose,
+                }
+            }),
+            player_reborn_with_lesser_durability.map(|(player_name, durability)| {
+                ParsedPlayerFeedEventText::PlayerRebornWithLesserDurability {
+                    player_name,
+                    durability,
+                }
+            }),
             fail(),
         )),
     )
@@ -776,10 +798,13 @@ fn modification(_event: &'_ FeedEvent) -> impl PlayerFeedEventParser<'_> {
     context(
         "Modification Feed Event",
         alt((
-            parse_terminated(" was infused with celestial energy for winning the Home Run Challenge!")
-                .map(|player_name| ParsedPlayerFeedEventText::PlayerWonHomeRunChallenge { player_name }),
-            player_eclipsed
-                .map(|player| ParsedPlayerFeedEventText::PlayerEclipsed { player }),
+            parse_terminated(
+                " was infused with celestial energy for winning the Home Run Challenge!",
+            )
+            .map(
+                |player_name| ParsedPlayerFeedEventText::PlayerWonHomeRunChallenge { player_name },
+            ),
+            player_eclipsed.map(|player| ParsedPlayerFeedEventText::PlayerEclipsed { player }),
             fail(),
         )),
     )
@@ -787,10 +812,10 @@ fn modification(_event: &'_ FeedEvent) -> impl PlayerFeedEventParser<'_> {
 
 #[cfg(test)]
 mod test {
-    use crate::AddedLater;
+    use super::*;
     use crate::enums::{Day, LinkType, SeasonStatus};
     use crate::feed_event::Link;
-    use super::*;
+    use crate::AddedLater;
 
     #[test]
     fn rename_works() {
@@ -819,6 +844,9 @@ mod test {
 
         let parsed = parse_player_feed_event(&event);
 
-        assert!(!matches!(parsed, ParsedPlayerFeedEventText::ParseError { .. }));
+        assert!(!matches!(
+            parsed,
+            ParsedPlayerFeedEventText::ParseError { .. }
+        ));
     }
 }

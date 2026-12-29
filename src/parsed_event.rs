@@ -1,15 +1,3 @@
-use itertools::Itertools;
-use serde::{Deserialize, Serialize};
-use std::{
-    convert::Infallible,
-    fmt::{self, Display, Write},
-    iter::once,
-    str::FromStr,
-};
-use std::fmt::Formatter;
-use strum::{Display, EnumDiscriminants, EnumString, IntoStaticStr};
-use thiserror::Error;
-use thousands::Separable;
 use crate::{
     enums::{
         Attribute, Base, BaseNameVariant, BatterStat, Distance, EventType, FairBallDestination,
@@ -21,6 +9,18 @@ use crate::{
     nom_parsing::shared::{discarded_text, hit_by_pitch_text, received_text, strike_out_text},
     NotRecognized, UnparsingContext,
 };
+use itertools::Itertools;
+use serde::{Deserialize, Serialize};
+use std::fmt::Formatter;
+use std::{
+    convert::Infallible,
+    fmt::{self, Display, Write},
+    iter::once,
+    str::FromStr,
+};
+use strum::{Display, EnumDiscriminants, EnumString, IntoStaticStr};
+use thiserror::Error;
+use thousands::Separable;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Error)]
 pub enum GameEventParseError {
@@ -421,12 +421,12 @@ pub enum ParsedEventMessage<S> {
     // Season 18
     SourcedEndGameIncome {
         to_teams: Vec<TeamEndGameIncome<S>>,
-        to_league: Option<LeagueEndGameIncome<S>>
+        to_league: Option<LeagueEndGameIncome<S>>,
     },
     // I might parse specific laws later, haven't decided yet
     JudgmentLaw {
         law: S,
-    }
+    },
 }
 
 impl<S> ParsedEventMessage<S> {
@@ -1241,10 +1241,14 @@ impl<S: Display> ParsedEventMessage<S> {
                     .chain(efflorescence.iter().map(|d| d.unparse()))
                     .collect::<Vec<_>>()
                     .join("<br>🌹 ");
-                let temporary_corruption = temporary_corruption.as_ref()
-                    .map_or_else(String::new, |name| format!("<br>{name} was Corrupted by the 🥀 Wither."));
-                let wither_eruption = wither_eruption.as_ref()
-                    .map_or_else(String::new, |name| format!("<br>{name} erupted in a shower of Tokens!"));
+                let temporary_corruption = temporary_corruption
+                    .as_ref()
+                    .map_or_else(String::new, |name| {
+                        format!("<br>{name} was Corrupted by the 🥀 Wither.")
+                    });
+                let wither_eruption = wither_eruption.as_ref().map_or_else(String::new, |name| {
+                    format!("<br>{name} erupted in a shower of Tokens!")
+                });
 
                 format!("{assassinations}{space}Ball. {}-{}.{steals}{aurora_photos}{ejection}{cheer}{door_prizes}{wither}{efflorescence}{temporary_corruption}{wither_eruption}", count.0, count.1)
             }
@@ -1297,10 +1301,14 @@ impl<S: Display> ParsedEventMessage<S> {
                 let surprise_strike = surprise_strike
                     .then(|| " 😲 Surprise Strike!")
                     .unwrap_or("");
-                let temporary_corruption = temporary_corruption.as_ref()
-                    .map_or_else(String::new, |name| format!("<br>{name} was Corrupted by the 🥀 Wither."));
-                let wither_eruption = wither_eruption.as_ref()
-                    .map_or_else(String::new, |name| format!("<br>{name} erupted in a shower of Tokens!"));
+                let temporary_corruption = temporary_corruption
+                    .as_ref()
+                    .map_or_else(String::new, |name| {
+                        format!("<br>{name} was Corrupted by the 🥀 Wither.")
+                    });
+                let wither_eruption = wither_eruption.as_ref().map_or_else(String::new, |name| {
+                    format!("<br>{name} erupted in a shower of Tokens!")
+                });
 
                 format!("{assassinations}{space}Strike, {strike}. {}-{}.{surprise_strike}{steals}{aurora_photos}{ejection}{cheer}{door_prizes}{wither}{efflorescence}{temporary_corruption}{wither_eruption}", count.0, count.1)
             }
@@ -1348,10 +1356,14 @@ impl<S: Display> ParsedEventMessage<S> {
                     .chain(efflorescence.iter().map(|d| d.unparse()))
                     .collect::<Vec<_>>()
                     .join("<br>🌹 ");
-                let temporary_corruption = temporary_corruption.as_ref()
-                    .map_or_else(String::new, |name| format!("<br>{name} was Corrupted by the 🥀 Wither."));
-                let wither_eruption = wither_eruption.as_ref()
-                    .map_or_else(String::new, |name| format!("<br>{name} erupted in a shower of Tokens!"));
+                let temporary_corruption = temporary_corruption
+                    .as_ref()
+                    .map_or_else(String::new, |name| {
+                        format!("<br>{name} was Corrupted by the 🥀 Wither.")
+                    });
+                let wither_eruption = wither_eruption.as_ref().map_or_else(String::new, |name| {
+                    format!("<br>{name} erupted in a shower of Tokens!")
+                });
 
                 format!("{assassinations}{space}Foul {foul}. {}-{}.{steals}{aurora_photos}{cheer}{door_prizes}{wither}{efflorescence}{temporary_corruption}{wither_eruption}", count.0, count.1)
             }
@@ -1387,10 +1399,14 @@ impl<S: Display> ParsedEventMessage<S> {
                 let wither = wither
                     .as_ref()
                     .map_or_else(String::new, |wither| format!(" {}", wither));
-                let temporary_corruption = temporary_corruption.as_ref()
-                    .map_or_else(String::new, |name| format!("<br>{name} was Corrupted by the 🥀 Wither."));
-                let wither_eruption = wither_eruption.as_ref()
-                    .map_or_else(String::new, |name| format!("<br>{name} erupted in a shower of Tokens!"));
+                let temporary_corruption = temporary_corruption
+                    .as_ref()
+                    .map_or_else(String::new, |name| {
+                        format!("<br>{name} was Corrupted by the 🥀 Wither.")
+                    });
+                let wither_eruption = wither_eruption.as_ref().map_or_else(String::new, |name| {
+                    format!("<br>{name} erupted in a shower of Tokens!")
+                });
 
                 // Proof cheer is before ejection: https://mmolb.com/watch/6887e503f142e23550fc1254?event=369
                 format!("{assassinations}{space}Ball 4. {batter} walks.{scores_and_advances}{aurora_photos}{cheer}{ejection}{wither}{temporary_corruption}{wither_eruption}")
@@ -1431,8 +1447,11 @@ impl<S: Display> ParsedEventMessage<S> {
                     .chain(efflorescence.iter().map(|d| d.unparse()))
                     .collect::<Vec<_>>()
                     .join("<br>🌹 ");
-                let temporary_corruption = temporary_corruption.as_ref()
-                    .map_or_else(String::new, |name| format!("<br>{name} was Corrupted by the 🥀 Wither."));
+                let temporary_corruption = temporary_corruption
+                    .as_ref()
+                    .map_or_else(String::new, |name| {
+                        format!("<br>{name} was Corrupted by the 🥀 Wither.")
+                    });
                 format!("{space}{batter}{hbp_text}.{scores_and_advances}{aurora_photos}{cheer}{ejection}{door_prizes}{wither}{efflorescence}{temporary_corruption}")
             }
             Self::FairBall {
@@ -1470,10 +1489,14 @@ impl<S: Display> ParsedEventMessage<S> {
                     .chain(efflorescence.iter().map(|d| d.unparse()))
                     .collect::<Vec<_>>()
                     .join("<br>🌹 ");
-                let temporary_corruption = temporary_corruption.as_ref()
-                    .map_or_else(String::new, |name| format!("<br>{name} was Corrupted by the 🥀 Wither."));
-                let wither_eruption = wither_eruption.as_ref()
-                    .map_or_else(String::new, |name| format!("<br>{name} erupted in a shower of Tokens!"));
+                let temporary_corruption = temporary_corruption
+                    .as_ref()
+                    .map_or_else(String::new, |name| {
+                        format!("<br>{name} was Corrupted by the 🥀 Wither.")
+                    });
+                let wither_eruption = wither_eruption.as_ref().map_or_else(String::new, |name| {
+                    format!("<br>{name} erupted in a shower of Tokens!")
+                });
 
                 format!("{assassinations}{space}{batter} hits a {fair_ball_type} to {destination}.{aurora_photos}{cheer}{door_prizes}{efflorescence}{temporary_corruption}{wither_eruption}")
             }
@@ -1517,10 +1540,14 @@ impl<S: Display> ParsedEventMessage<S> {
                 let wither = wither
                     .as_ref()
                     .map_or_else(String::new, |wither| format!(" {}", wither));
-                let temporary_corruption = temporary_corruption.as_ref()
-                    .map_or_else(String::new, |name| format!("<br>{name} was Corrupted by the 🥀 Wither."));
-                let wither_eruption = wither_eruption.as_ref()
-                    .map_or_else(String::new, |name| format!("<br>{name} erupted in a shower of Tokens!"));
+                let temporary_corruption = temporary_corruption
+                    .as_ref()
+                    .map_or_else(String::new, |name| {
+                        format!("<br>{name} was Corrupted by the 🥀 Wither.")
+                    });
+                let wither_eruption = wither_eruption.as_ref().map_or_else(String::new, |name| {
+                    format!("<br>{name} erupted in a shower of Tokens!")
+                });
 
                 // I do have proof that cheer is before ejection at least on this event
                 // (game 6887e4f9f142e23550fc1134 event 265)
@@ -2001,19 +2028,31 @@ impl<S: Display> ParsedEventMessage<S> {
             Self::SolarEclipseCountdown {
                 seconds_until_totality,
             } => {
-                format!("⚫ The Solar Eclipse will reach Totality in {seconds_until_totality} seconds")
+                format!(
+                    "⚫ The Solar Eclipse will reach Totality in {seconds_until_totality} seconds"
+                )
             }
             Self::SolarEclipseLooms => {
                 "⚫ The Solar Eclipse looms overhead. Players stop to gaze.".to_string()
             }
-            Self::SolarEclipsePlayerLooked { player, seconds_looked } => {
-                let seconds = if *seconds_looked == 1 { "second" } else { "seconds" };
+            Self::SolarEclipsePlayerLooked {
+                player,
+                seconds_looked,
+            } => {
+                let seconds = if *seconds_looked == 1 {
+                    "second"
+                } else {
+                    "seconds"
+                };
                 format!("{player} looked at the Solar Eclipse for {seconds_looked} {seconds}.")
             }
             Self::SolarEclipsePlayerEclipsed { player } => {
                 format!("{player} was ⚫ Eclipsed!")
             }
-            Self::SourcedEndGameIncome { to_teams, to_league } => {
+            Self::SourcedEndGameIncome {
+                to_teams,
+                to_league,
+            } => {
                 let mut result = to_teams.iter().join("<br>");
                 if let Some(to_league) = to_league {
                     write!(
@@ -2021,7 +2060,8 @@ impl<S: Display> ParsedEventMessage<S> {
                         "<br>The {} Silver Spire Lottery earned {} Tokens from Prosperity.",
                         to_league.league_name,
                         to_league.tokens.separate_with_commas(),
-                    ).unwrap();
+                    )
+                    .unwrap();
                 }
                 result
             }
@@ -3575,7 +3615,10 @@ impl<S: AsRef<str>> WeatherConsumptionEvents<S> {
                 pitching_team_prize: pitching_team_prize.to_ref(),
             },
             WeatherConsumptionEvents::EndContestSimple {
-                winning_score, food_emoji, food, winning_player
+                winning_score,
+                food_emoji,
+                food,
+                winning_player,
             } => WeatherConsumptionEvents::EndContestSimple {
                 winning_score: *winning_score,
                 food_emoji: food_emoji.as_ref().map(|s| s.as_ref()),
@@ -3583,12 +3626,14 @@ impl<S: AsRef<str>> WeatherConsumptionEvents<S> {
                 winning_player: winning_player.as_ref(),
             },
             WeatherConsumptionEvents::EndContestSimpleTie {
-                final_score, food_emoji, food
+                final_score,
+                food_emoji,
+                food,
             } => WeatherConsumptionEvents::EndContestSimpleTie {
                 final_score: *final_score,
                 food_emoji: food_emoji.as_ref().map(|s| s.as_ref()),
                 food: *food,
-            }
+            },
         }
     }
 }
@@ -3637,42 +3682,24 @@ impl Display for GrowAttributeChange {
 #[strum_discriminants(derive(Display))]
 #[serde(tag = "income_type")]
 pub enum EndGameIncomeSource<S> {
-    Runs {
-        runs: u32,
-    },
-    Strikeouts {
-        strikeouts: u32,
-    },
-    WitherEruption {
-        eruptions: u32,
-    },
-    ConsumptionContest {
-        contests: u32,
-    },
-    RunsUnderTheLaw {
-        runs: u32,
-        inning: u32,
-    },
-    WeatherAndRuns {
-        weather_name: S,
-        runs: u32,
-    },
-    RunsScoredOnHits {
-        runs: u32,
-    },
-    DoublePlays {
-        double_plays: u32,
-    },
-    Party {
-        parties: u32,
-    },
-    Flood {
-        players_swept: u32,
-    },
+    Runs { runs: u32 },
+    Strikeouts { strikeouts: u32 },
+    WitherEruption { eruptions: u32 },
+    ConsumptionContest { contests: u32 },
+    RunsUnderTheLaw { runs: u32, inning: u32 },
+    WeatherAndRuns { weather_name: S, runs: u32 },
+    RunsScoredOnHits { runs: u32 },
+    DoublePlays { double_plays: u32 },
+    Party { parties: u32 },
+    Flood { players_swept: u32 },
 }
 
 pub fn plural(input: u32) -> &'static str {
-    if input == 1 { "" } else { "s" }
+    if input == 1 {
+        ""
+    } else {
+        "s"
+    }
 }
 
 impl<S: Display> Display for EndGameIncomeSource<S> {
@@ -3690,23 +3717,46 @@ impl<S: Display> Display for EndGameIncomeSource<S> {
             EndGameIncomeSource::ConsumptionContest { contests: amount } => {
                 write!(f, "{amount} Consumption Contest{}", plural(*amount))
             }
-            EndGameIncomeSource::RunsUnderTheLaw { runs: amount, inning } => {
-                write!(f, "{amount} Run{} under the Law in inning {inning}", plural(*amount))
+            EndGameIncomeSource::RunsUnderTheLaw {
+                runs: amount,
+                inning,
+            } => {
+                write!(
+                    f,
+                    "{amount} Run{} under the Law in inning {inning}",
+                    plural(*amount)
+                )
             }
-            EndGameIncomeSource::WeatherAndRuns { weather_name, runs: amount } => {
+            EndGameIncomeSource::WeatherAndRuns {
+                weather_name,
+                runs: amount,
+            } => {
                 // This message isn't pluralized properly in MMOLB
                 write!(f, "{weather_name} and {amount} total Runs")
             }
             EndGameIncomeSource::RunsScoredOnHits { runs: amount } => {
-                write!(f, "{amount} Run{} scored on {}", plural(*amount), if *amount == 1 { "a hit" } else { "hits" })
+                write!(
+                    f,
+                    "{amount} Run{} scored on {}",
+                    plural(*amount),
+                    if *amount == 1 { "a hit" } else { "hits" }
+                )
             }
-            EndGameIncomeSource::DoublePlays { double_plays: amount } => {
+            EndGameIncomeSource::DoublePlays {
+                double_plays: amount,
+            } => {
                 write!(f, "{amount} Double Play{}", plural(*amount))
             }
             EndGameIncomeSource::Party { parties: amount } => {
-                write!(f, "{amount} {}", if *amount == 1 { "Party" } else { "Parties" })
+                write!(
+                    f,
+                    "{amount} {}",
+                    if *amount == 1 { "Party" } else { "Parties" }
+                )
             }
-            EndGameIncomeSource::Flood { players_swept: amount } => {
+            EndGameIncomeSource::Flood {
+                players_swept: amount,
+            } => {
                 write!(f, "{amount} Player{} swept away in Flood", plural(*amount))
             }
         }
@@ -3728,7 +3778,13 @@ pub struct LeagueEndGameIncome<S> {
 
 impl<S: Display> Display for TeamEndGameIncome<S> {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        write!(f, "{} earned {} Tokens for {}.", self.team, self.tokens.separate_with_commas(), self.source)
+        write!(
+            f,
+            "{} earned {} Tokens for {}.",
+            self.team,
+            self.tokens.separate_with_commas(),
+            self.source
+        )
     }
 }
 
