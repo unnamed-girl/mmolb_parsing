@@ -13,7 +13,6 @@ use itertools::Itertools;
 use serde::{Deserialize, Serialize};
 use std::fmt::Formatter;
 use std::{
-    convert::Infallible,
     fmt::{self, Display, Write},
     iter::once,
     str::FromStr,
@@ -2632,15 +2631,7 @@ impl<S: Display> Display for KnownBug<S> {
     }
 }
 
-fn _check(_: &str) -> Infallible {
-    unreachable!("This is dead code that exists for a strum parse_err_fn")
-}
-
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, EnumString, IntoStaticStr, Display)]
-#[strum(
-    parse_err_fn = check,
-    parse_err_ty = Infallible
-)]
 pub enum Cheer {
     #[strum(to_string = "A tremendous cheer fills the air")]
     ATremendousCheerFillsTheAir,
@@ -2871,7 +2862,7 @@ pub enum Cheer {
 
 impl Cheer {
     pub fn new(value: &str) -> Self {
-        let r = Cheer::from_str(value).expect("This error type is infallible");
+        let r = Cheer::from(value);
 
         if matches!(r, Cheer::Unknown(_)) {
             tracing::warn!("Failed to match cheer '{value}'");
@@ -2902,10 +2893,6 @@ impl Cheer {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, EnumString, IntoStaticStr, Display)]
-#[strum(
-    parse_err_fn = check,
-    parse_err_ty = Infallible
-)]
 pub enum EjectionReason {
     // Sportsmanship violations
     #[strum(to_string = "eating a hotdog")]
@@ -2967,7 +2954,7 @@ pub enum EjectionReason {
 
 impl EjectionReason {
     pub fn new(value: &str) -> Self {
-        let r = EjectionReason::from_str(value).expect("This error type is infallible");
+        let r = EjectionReason::from(value);
 
         if matches!(r, EjectionReason::Unknown(_)) {
             tracing::warn!("Failed to match ejection reason '{value}'");
@@ -2982,10 +2969,6 @@ impl EjectionReason {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, EnumString, IntoStaticStr, Display)]
-#[strum(
-    parse_err_fn = check,
-    parse_err_ty = Infallible
-)]
 pub enum ViolationType {
     Sportsmanship,
     Uniform,

@@ -9,7 +9,6 @@ use nom::{
 use serde::{de::Error, Deserialize, Deserializer, Serialize, Serializer};
 use serde_with::{DeserializeFromStr, SerializeDisplay};
 use std::{
-    convert::Infallible,
     fmt::{Debug, Display},
     str::FromStr,
 };
@@ -2431,10 +2430,6 @@ pub enum BallparkSuffix {
     Grounds,
 }
 
-fn _check(_: &str) -> Infallible {
-    unreachable!("This is dead code that exists for a strum parse_err_fn")
-}
-
 #[derive(
     Debug,
     Serialize,
@@ -2447,10 +2442,6 @@ fn _check(_: &str) -> Infallible {
     EnumString,
     IntoStaticStr,
     Display,
-)]
-#[strum(
-    parse_err_fn = check,
-    parse_err_ty = Infallible
 )]
 pub enum ModificationType {
     #[strum(to_string = "Fire Elemental")]
@@ -2574,7 +2565,7 @@ pub enum ModificationType {
 
 impl ModificationType {
     pub fn new(value: &str) -> Self {
-        let r = ModificationType::from_str(value).expect("This error type is infallible");
+        let r = ModificationType::from(value);
 
         if matches!(r, ModificationType::Unknown(_)) {
             tracing::warn!("Failed to match modification '{value}'");
