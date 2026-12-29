@@ -240,21 +240,14 @@ pub(super) fn try_from_words_m_n<'output, T: FromStr>(
 
 /// A list of fielders involved in a catch, e.g. "P Niblet Hornsby to 1B Geo Kerr to 3B Joffrey Nishida"
 pub(super) fn fielders_eof(input: &str) -> IResult<'_, &str, Vec<PlacedPlayer<&str>>> {
-    fn to_parser(input: &str) -> IResult<'_, &str, &str> {
-        // "Fluff to be Named Later" prevents the naive parse_terminated
-        // So we add a verification step
-        const TO: &'static str = " to ";
-        for (i, _) in input.match_indices(TO) {
-            if try_from_word::<Place>(&input[i + TO.len()..]).is_ok() {
-                return Ok((&input[i + TO.len()..], &input[..i]))
-            }
-        }
-        fail().parse(input)
-    }
-
     all_consuming(alt((
         (
-            many1(to_parser.and_then(placed_player_eof)),
+            many1(
+                // "Fluff to be Named Later" prevents the naive parse_terminated
+                // So we add a verification step
+                take_until_and_verify_remainder(" to ", |s| try_from_word::<Place>(s).is_ok())
+                    .and_then(placed_player_eof),
+            ),
             placed_player_eof,
         )
             .map(|(mut fielders, last)| {
@@ -542,6 +535,22 @@ pub(super) fn parse_terminated(tag_content: &str) -> impl Fn(&str) -> IResult<&s
         let (input, _) = tag(tag_content).parse(input)?;
 
         Ok((input, parsed_value))
+    }
+}
+
+/// Like parse_until0(tag), except it ignores matches where the condition on the remainder fails
+/// BEWARE: only covers disjoint matches!
+pub(super) fn take_until_and_verify_remainder<'parse, C: Fn(&str) -> bool>(
+    tag: &'parse str,
+    condition: C,
+) -> impl Fn(&str) -> IResult<'_, &str, &str> + use<'parse, C> {
+    move |input| {
+        for (i, _) in input.match_indices(tag) {
+            if condition(&input[i + tag.len()..]) {
+                return Ok((&input[i + tag.len()..], &input[..i]));
+            }
+        }
+        fail().parse(input)
     }
 }
 
