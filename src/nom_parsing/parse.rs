@@ -1595,6 +1595,20 @@ fn inning_start<'parse, 'output: 'parse>(
 
 // TODO The below could be condensed into fewer parsers that take either
 //   "mound visit" or "pitching change" as a parameter
+fn manager_name_and_emojiteam<'parse>(
+    tag: &'parse str,
+) -> impl Fn(&str) -> IResult<'_, &str, (&str, EmojiTeam<&str>)> + use<'parse>
+{
+    move |input: &str| {
+        try_all_consuming_splits_str(" of the ", rest, |manager_name, input| {
+            let (input, emoji_team_str) = parse_terminated(tag).parse(input)?;
+            let (_, emoji_team) = emoji_team_eof.parse(emoji_team_str)?;
+            Ok((input, (manager_name, emoji_team)))
+        })
+        .parse(input)
+    }
+}
+
 fn parse_mound_visit_basic(input: &str) -> IResult<'_, &str, EmojiTeam<&str>> {
     let (input, _) = tag("The ").parse(input)?;
     let (input, emoji_team_str) =
@@ -1605,11 +1619,7 @@ fn parse_mound_visit_basic(input: &str) -> IResult<'_, &str, EmojiTeam<&str>> {
 
 fn parse_mound_visit_basic_with_manager(input: &str) -> IResult<'_, &str, (&str, EmojiTeam<&str>)> {
     let (input, _) = tag("Manager ").parse(input)?;
-    // Nobody submit the name "of the" please
-    let (input, manager_name) = parse_terminated(" of the ").parse(input)?;
-    let (input, emoji_team_str) = parse_terminated(" is making a mound visit.").parse(input)?;
-    let (_, emoji_team) = emoji_team_eof.parse(emoji_team_str)?;
-    Ok((input, (manager_name, emoji_team)))
+    manager_name_and_emojiteam(" is making a mound visit.").parse(input)
 }
 
 fn parse_mound_visit_pitching_change(input: &str) -> IResult<'_, &str, EmojiTeam<&str>> {
@@ -1624,11 +1634,7 @@ fn parse_mound_visit_pitching_change_with_manager(
     input: &str,
 ) -> IResult<'_, &str, (&str, EmojiTeam<&str>)> {
     let (input, _) = tag("Manager ").parse(input)?;
-    // Nobody submit the name "of the" please
-    let (input, manager_name) = parse_terminated(" of the ").parse(input)?;
-    let (input, emoji_team_str) = parse_terminated(" is making a pitching change.").parse(input)?;
-    let (_, emoji_team) = emoji_team_eof.parse(emoji_team_str)?;
-    Ok((input, (manager_name, emoji_team)))
+    manager_name_and_emojiteam(" is making a pitching change.").parse(input)
 }
 
 fn parse_mound_visit_pitcher_swap<'parse, 'output: 'parse>(
