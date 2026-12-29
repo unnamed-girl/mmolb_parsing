@@ -238,11 +238,17 @@ pub(super) fn try_from_words_m_n<'output, T: FromStr>(
     }
 }
 
+fn to_parser(input: &str) -> IResult<'_, &str, &str> {
+    let (input, output) = parse_terminated(" to ").parse(input)?;
+    verify(rest, |input: &str| !input.starts_with("be Named")).parse(input)?;
+    Ok((input, output))
+}
+
 /// A list of fielders involved in a catch, e.g. "P Niblet Hornsby to 1B Geo Kerr to 3B Joffrey Nishida"
 pub(super) fn fielders_eof(input: &str) -> IResult<'_, &str, Vec<PlacedPlayer<&str>>> {
     all_consuming(alt((
         (
-            many1(parse_terminated(" to ").and_then(placed_player_eof)),
+            many1(to_parser.and_then(placed_player_eof)),
             placed_player_eof,
         )
             .map(|(mut fielders, last)| {
@@ -2073,15 +2079,15 @@ pub(super) fn wither_eruption(input: &str) -> IResult<'_, &str, &str> {
 #[cfg(test)]
 mod test {
     use crate::{
-        enums::{BaseNameVariant, Day, FairBallType, TopBottom},
+        enums::{BaseNameVariant, Day, FairBallType, Place, TopBottom},
         nom_parsing::{
             shared::{
-                delivery, emoji, out, parse_and, try_from_word, try_from_words_m_n,
+                delivery, emoji, fielders_eof, out, parse_and, try_from_word, try_from_words_m_n,
                 verify_player_name,
             },
             ParsingContext,
         },
-        parsed_event::{EmojiTeam, RunnerOut},
+        parsed_event::{EmojiTeam, PlacedPlayer, RunnerOut},
     };
     use nom::Parser;
 
@@ -2153,5 +2159,25 @@ mod test {
     #[test]
     fn and_joe_ii() {
         verify_player_name("Christine and Joe II").unwrap();
+    }
+
+    #[test]
+    fn fluff_to_be_named_later() {
+        verify_player_name("Fluff to be Named Later").unwrap();
+        assert_eq!(
+            fielders_eof("SS Catfish Trophy to 1B Fluff to be Named Later")
+                .unwrap()
+                .1,
+            vec![
+                PlacedPlayer {
+                    name: "Catfish Trophy",
+                    place: Place::ShortStop
+                },
+                PlacedPlayer {
+                    name: "Fluff to be Named Later",
+                    place: Place::FirstBaseman
+                }
+            ]
+        );
     }
 }
