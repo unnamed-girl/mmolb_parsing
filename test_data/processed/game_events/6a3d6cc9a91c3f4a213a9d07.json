@@ -145,7 +145,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "FlyBall"
+    "fair_ball_type": "FlyBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -181,7 +183,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -196,7 +200,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -211,7 +217,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -222,7 +230,9 @@
     "ejection": null,
     "event_type": "Walk",
     "scores": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Abracadaniel Szabó",
@@ -243,7 +253,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -260,7 +272,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -275,7 +289,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -286,7 +302,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [
@@ -325,7 +343,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -340,7 +360,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -355,7 +377,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -370,7 +394,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -381,7 +407,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "LineDrive"
+    "fair_ball_type": "LineDrive",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [
@@ -424,7 +452,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -441,7 +471,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -456,7 +488,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -467,7 +501,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "LineDrive"
+    "fair_ball_type": "LineDrive",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [
@@ -510,7 +546,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -527,7 +565,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -542,7 +582,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -557,7 +599,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -569,7 +613,9 @@
     "foul": null,
     "steals": [],
     "strike": "Swinging",
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Flora Hodge",
@@ -590,7 +636,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -607,7 +655,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -622,7 +672,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -633,7 +685,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "Popup"
+    "fair_ball_type": "Popup",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [
@@ -677,7 +731,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -694,7 +750,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -709,7 +767,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -724,7 +784,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -736,7 +798,9 @@
     "foul": null,
     "steals": [],
     "strike": "Swinging",
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "event_type": "InningEnd",
@@ -778,7 +842,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -793,7 +859,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -804,7 +872,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "FlyBall"
+    "fair_ball_type": "FlyBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -840,7 +910,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -855,7 +927,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -870,7 +944,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -881,7 +957,9 @@
     "ejection": null,
     "event_type": "Walk",
     "scores": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Benjamin Petty",
@@ -904,7 +982,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -919,7 +999,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -936,7 +1018,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -951,7 +1035,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -963,7 +1049,9 @@
     "foul": null,
     "steals": [],
     "strike": "Swinging",
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Alan Christie",
@@ -984,7 +1072,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -999,7 +1089,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1010,7 +1102,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -1074,7 +1168,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1085,7 +1181,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -1127,7 +1225,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1138,7 +1238,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -1187,7 +1289,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1204,7 +1308,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1216,7 +1322,9 @@
     "foul": null,
     "steals": [],
     "strike": "Looking",
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "event_type": "InningEnd",
@@ -1258,7 +1366,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1273,7 +1383,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1284,7 +1396,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "LineDrive"
+    "fair_ball_type": "LineDrive",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -1320,7 +1434,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1337,7 +1453,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1352,7 +1470,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1367,7 +1487,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1379,7 +1501,9 @@
     "foul": null,
     "steals": [],
     "strike": "Looking",
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Parallax Hosseini",
@@ -1402,7 +1526,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1419,7 +1545,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1431,7 +1559,9 @@
     "foul": null,
     "steals": [],
     "strike": "Looking",
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Ian Hester",
@@ -1454,7 +1584,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1469,7 +1601,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1484,7 +1618,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1501,7 +1637,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1516,7 +1654,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -1527,7 +1667,9 @@
     "ejection": null,
     "event_type": "Walk",
     "scores": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Ched Carr",
@@ -1550,7 +1692,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1561,7 +1705,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -1635,7 +1781,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1650,7 +1798,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1665,7 +1815,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1676,7 +1828,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -1724,7 +1878,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1739,7 +1895,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1754,7 +1912,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1771,7 +1931,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "advances": [
@@ -1787,7 +1949,9 @@
     "ejection": null,
     "event_type": "Walk",
     "scores": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Irene Villalba",
@@ -1822,7 +1986,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1833,7 +1999,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [
@@ -1889,7 +2057,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1904,7 +2074,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1921,7 +2093,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1938,7 +2112,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -1953,7 +2129,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "advances": [
@@ -1975,7 +2153,9 @@
     "scores": [
       "Abracadaniel Szabó"
     ],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Flora Hodge",
@@ -2010,7 +2190,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2021,7 +2203,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [
@@ -2086,7 +2270,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2101,7 +2287,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2116,7 +2304,9 @@
     "event_type": "Foul",
     "foul": "Tip",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2131,7 +2321,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -2142,7 +2334,9 @@
     "ejection": null,
     "event_type": "Walk",
     "scores": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Annie Sommer",
@@ -2177,7 +2371,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2192,7 +2388,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2207,7 +2405,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2218,7 +2418,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [
@@ -2282,7 +2484,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2297,7 +2501,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2312,7 +2518,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2323,7 +2531,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "Popup"
+    "fair_ball_type": "Popup",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -2394,7 +2604,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2405,7 +2617,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -2452,7 +2666,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2469,7 +2685,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2481,7 +2699,9 @@
     "foul": null,
     "steals": [],
     "strike": "Looking",
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Benjamin Petty",
@@ -2518,7 +2738,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2529,7 +2751,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -2577,7 +2801,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2598,7 +2824,9 @@
         "runner": "Benjamin Petty"
       }
     ],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2609,7 +2837,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "LineDrive"
+    "fair_ball_type": "LineDrive",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -2686,7 +2916,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2703,7 +2935,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2715,7 +2949,9 @@
     "foul": null,
     "steals": [],
     "strike": "Looking",
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Abracadaniel Szabó",
@@ -2750,7 +2986,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2765,7 +3003,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2780,7 +3020,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -2791,7 +3033,9 @@
     "ejection": null,
     "event_type": "Walk",
     "scores": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Luna Mizuno",
@@ -2830,7 +3074,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2841,7 +3087,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "FlyBall"
+    "fair_ball_type": "FlyBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -2891,7 +3139,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2902,7 +3152,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -2963,7 +3215,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2978,7 +3232,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -2995,7 +3251,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3010,7 +3268,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3025,7 +3285,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -3036,7 +3298,9 @@
     "ejection": null,
     "event_type": "Walk",
     "scores": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Don Combs",
@@ -3071,7 +3335,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3088,7 +3354,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3099,7 +3367,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "FlyBall"
+    "fair_ball_type": "FlyBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "batter": "Don Combs",
@@ -3141,7 +3411,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -3190,7 +3462,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3207,7 +3481,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3222,7 +3498,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3237,7 +3515,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3252,7 +3532,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -3263,7 +3545,9 @@
     "ejection": null,
     "event_type": "Walk",
     "scores": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Ched Carr",
@@ -3300,7 +3584,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3315,7 +3601,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3330,7 +3618,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3347,7 +3637,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3362,7 +3654,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3377,7 +3671,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3389,7 +3685,9 @@
     "foul": null,
     "steals": [],
     "strike": "Looking",
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Daniil Sakai",
@@ -3428,7 +3726,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3443,7 +3743,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3458,7 +3760,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3475,7 +3779,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3487,7 +3793,9 @@
     "foul": null,
     "steals": [],
     "strike": "Looking",
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "event_type": "InningEnd",
@@ -3557,7 +3865,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3574,7 +3884,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3589,7 +3901,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3604,7 +3918,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3619,7 +3935,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3634,7 +3952,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3645,7 +3965,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "FlyBall"
+    "fair_ball_type": "FlyBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -3699,7 +4021,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3716,7 +4040,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3731,7 +4057,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3743,7 +4071,9 @@
     "foul": null,
     "steals": [],
     "strike": "Swinging",
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Vickie Salminen",
@@ -3782,7 +4112,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3793,7 +4125,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -3874,7 +4208,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3889,7 +4225,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3900,7 +4238,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "LineDrive"
+    "fair_ball_type": "LineDrive",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -3954,7 +4294,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3969,7 +4311,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -3984,7 +4328,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4001,7 +4347,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4016,7 +4364,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4031,7 +4381,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -4042,7 +4394,9 @@
     "ejection": null,
     "event_type": "Walk",
     "scores": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "event_type": "MoundVisit",
@@ -4097,7 +4451,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4112,7 +4468,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4127,7 +4485,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4144,7 +4504,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4161,7 +4523,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "advances": [
@@ -4181,7 +4545,9 @@
     "ejection": null,
     "event_type": "Walk",
     "scores": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Pie Sunday",
@@ -4204,7 +4570,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4219,7 +4587,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4234,7 +4604,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4246,7 +4618,9 @@
     "foul": null,
     "steals": [],
     "strike": "Swinging",
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Don Combs",
@@ -4287,7 +4661,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4298,7 +4674,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "FlyBall"
+    "fair_ball_type": "FlyBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -4354,7 +4732,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4369,7 +4749,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4381,7 +4763,9 @@
     "foul": null,
     "steals": [],
     "strike": "Swinging",
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "event_type": "InningEnd",
@@ -4423,7 +4807,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4438,7 +4824,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4453,7 +4841,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4464,7 +4854,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -4504,7 +4896,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4519,7 +4913,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4534,7 +4930,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4549,7 +4947,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -4560,7 +4960,9 @@
     "ejection": null,
     "event_type": "Walk",
     "scores": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Beverly Beaumont",
@@ -4588,7 +4990,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4599,7 +5003,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "LineDrive"
+    "fair_ball_type": "LineDrive",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [
@@ -4656,7 +5062,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4667,7 +5075,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -4743,7 +5153,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4760,7 +5172,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4775,7 +5189,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4790,7 +5206,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4805,7 +5223,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -4816,7 +5236,9 @@
     "ejection": null,
     "event_type": "Walk",
     "scores": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Ched Carr",
@@ -4855,7 +5277,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4866,7 +5290,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "FlyBall"
+    "fair_ball_type": "FlyBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "batter": "Ched Carr",
@@ -4916,7 +5342,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -4978,7 +5406,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -4989,7 +5419,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -5041,7 +5473,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [
@@ -5128,7 +5562,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -5143,7 +5579,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -5160,7 +5598,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -5171,7 +5611,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -5250,7 +5692,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -5265,7 +5709,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -5280,7 +5726,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -5295,7 +5743,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -5306,7 +5756,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "Popup"
+    "fair_ball_type": "Popup",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -5360,7 +5812,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -5371,7 +5825,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -5429,7 +5885,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -5444,7 +5902,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -5459,7 +5919,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -5476,7 +5938,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -5491,7 +5955,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -5502,7 +5968,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "FlyBall"
+    "fair_ball_type": "FlyBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -5562,7 +6030,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -5573,7 +6043,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "FlyBall"
+    "fair_ball_type": "FlyBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "batter": "Flora Hodge",
@@ -5623,7 +6095,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -5671,7 +6145,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "LineDrive"
+    "fair_ball_type": "LineDrive",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [
@@ -5754,7 +6230,9 @@
         "runner": "Annie Sommer"
       }
     ],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "event_type": "InningEnd",
@@ -5806,7 +6284,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -5868,7 +6348,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -5883,7 +6365,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -5898,7 +6382,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -5915,7 +6401,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -5930,7 +6418,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -5941,7 +6431,9 @@
     "ejection": null,
     "event_type": "Walk",
     "scores": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Parallax Hosseini",
@@ -5976,7 +6468,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "LineDrive"
+    "fair_ball_type": "LineDrive",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -6059,7 +6553,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6074,7 +6570,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6089,7 +6587,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6104,7 +6604,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6119,7 +6621,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -6130,7 +6634,9 @@
     "ejection": null,
     "event_type": "Walk",
     "scores": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Marcelle Fujita",
@@ -6169,7 +6675,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6186,7 +6694,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6201,7 +6711,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6216,7 +6728,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6228,7 +6742,9 @@
     "foul": "Tip",
     "steals": [],
     "strike": "Swinging",
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Abracadaniel Szabó",
@@ -6275,7 +6791,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6290,7 +6808,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6305,7 +6825,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6320,7 +6842,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6331,7 +6855,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -6407,7 +6933,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6418,7 +6946,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "LineDrive"
+    "fair_ball_type": "LineDrive",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -6476,7 +7006,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6487,7 +7019,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [
@@ -6554,7 +7088,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6565,7 +7101,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -6609,7 +7147,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6624,7 +7164,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6639,7 +7181,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6650,7 +7194,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "LineDrive"
+    "fair_ball_type": "LineDrive",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -6706,7 +7252,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -6783,7 +7331,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6794,7 +7344,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "LineDrive"
+    "fair_ball_type": "LineDrive",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -6846,7 +7398,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6857,7 +7411,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "FlyBall"
+    "fair_ball_type": "FlyBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "batter": "Irene Villalba",
@@ -6913,7 +7469,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6930,7 +7488,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6945,7 +7505,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6960,7 +7522,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6975,7 +7539,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -6987,7 +7553,9 @@
     "foul": null,
     "steals": [],
     "strike": "Looking",
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Flora Hodge",
@@ -7036,7 +7604,9 @@
     "steals": [],
     "strike": "Swinging",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -7053,7 +7623,9 @@
     "steals": [],
     "strike": "Looking",
     "surprise_strike": false,
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -7068,7 +7640,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -7083,7 +7657,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -7098,7 +7674,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -7113,7 +7691,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -7125,7 +7705,9 @@
     "foul": null,
     "steals": [],
     "strike": "Looking",
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "batter": "Vickie Salminen",
@@ -7172,7 +7754,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -7187,7 +7771,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -7202,7 +7788,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -7213,7 +7801,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -7300,7 +7890,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -7315,7 +7907,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -7326,7 +7920,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "FlyBall"
+    "fair_ball_type": "FlyBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -7376,7 +7972,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "GroundBall"
+    "fair_ball_type": "GroundBall",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
@@ -7438,7 +8036,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -7453,7 +8053,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -7468,7 +8070,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -7483,7 +8087,9 @@
     "event_type": "Foul",
     "foul": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -7498,7 +8104,9 @@
     "ejection": null,
     "event_type": "Ball",
     "steals": [],
-    "wither": null
+    "temporary_corruption": null,
+    "wither": null,
+    "wither_eruption": null
   },
   {
     "assassinations": [],
@@ -7509,7 +8117,9 @@
     "door_prizes": [],
     "efflorescence": [],
     "event_type": "FairBall",
-    "fair_ball_type": "LineDrive"
+    "fair_ball_type": "LineDrive",
+    "temporary_corruption": null,
+    "wither_eruption": null
   },
   {
     "advances": [],
