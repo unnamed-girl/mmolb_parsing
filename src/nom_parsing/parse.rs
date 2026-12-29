@@ -1597,8 +1597,7 @@ fn inning_start<'parse, 'output: 'parse>(
 //   "mound visit" or "pitching change" as a parameter
 fn manager_name_and_emojiteam<'parse>(
     tag: &'parse str,
-) -> impl Fn(&str) -> IResult<'_, &str, (&str, EmojiTeam<&str>)> + use<'parse>
-{
+) -> impl Fn(&str) -> IResult<'_, &str, (&str, EmojiTeam<&str>)> + use<'parse> {
     move |input: &str| {
         try_all_consuming_splits_str(" of the ", rest, |manager_name, input| {
             let (input, emoji_team_str) = parse_terminated(tag).parse(input)?;

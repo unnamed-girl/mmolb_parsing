@@ -238,14 +238,20 @@ pub(super) fn try_from_words_m_n<'output, T: FromStr>(
     }
 }
 
-fn to_parser(input: &str) -> IResult<'_, &str, &str> {
-    let (input, output) = parse_terminated(" to ").parse(input)?;
-    verify(rest, |input: &str| !input.starts_with("be Named")).parse(input)?;
-    Ok((input, output))
-}
-
 /// A list of fielders involved in a catch, e.g. "P Niblet Hornsby to 1B Geo Kerr to 3B Joffrey Nishida"
 pub(super) fn fielders_eof(input: &str) -> IResult<'_, &str, Vec<PlacedPlayer<&str>>> {
+    fn to_parser(input: &str) -> IResult<'_, &str, &str> {
+        // "Fluff to be Named Later" prevents the naive parse_terminated
+        // So we add a verification step
+        const TO: &'static str = " to ";
+        for (i, _) in input.match_indices(TO) {
+            if try_from_word::<Place>(&input[i + TO.len()..]).is_ok() {
+                return Ok((&input[i + TO.len()..], &input[..i]))
+            }
+        }
+        fail().parse(input)
+    }
+
     all_consuming(alt((
         (
             many1(to_parser.and_then(placed_player_eof)),
