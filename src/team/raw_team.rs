@@ -103,7 +103,7 @@ pub(crate) struct RawTeamPlayer {
         skip_serializing_if = "AddedLaterResult::is_err"
     )]
     #[serde_as(as = "SometimesMissingHelper<_>")]
-    pub modifications: AddedLaterResult<Vec<Modification>>,
+    pub modifications: AddedLaterResult<Vec<Modification<String>>>,
 
     #[serde(
         default = "SometimesMissingHelper::default_result",

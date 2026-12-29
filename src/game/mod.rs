@@ -21,6 +21,7 @@ pub(crate) mod weather;
 pub use event::Event;
 pub use game::Game;
 pub use weather::Weather;
+use crate::player::Modification;
 
 #[serde_as]
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -31,6 +32,9 @@ pub struct EventBatter<S> {
     pub avg: ZeroOrF64,
     pub bats: Handedness,
     pub name: MaybePlayer<S>,
+
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub temporary_modifications: Option<Vec<Modification<S>>>,
 
     #[serde(flatten, deserialize_with = "extra_fields_deserialize")]
     pub extra_fields: serde_json::Map<String, serde_json::Value>,
@@ -45,6 +49,9 @@ impl EventBatter<String> {
             avg: self.avg,
             bats: self.bats,
             name: self.name.map_as_str(),
+            temporary_modifications: self.temporary_modifications.as_ref().map(|mods| {
+                mods.iter().map(|m| m.map_as_str()).collect()
+            }),
             extra_fields: self.extra_fields.clone(),
         }
     }
@@ -60,6 +67,9 @@ pub struct EventPitcher<S> {
     pub throws: Handedness,
     pub name: MaybePlayer<S>,
 
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub temporary_modifications: Option<Vec<Modification<S>>>,
+
     #[serde(flatten, deserialize_with = "extra_fields_deserialize")]
     pub extra_fields: serde_json::Map<String, serde_json::Value>,
 }
@@ -73,6 +83,9 @@ impl EventPitcher<String> {
             era: self.era,
             throws: self.throws,
             name: self.name.map_as_str(),
+            temporary_modifications: self.temporary_modifications.as_ref().map(|mods| {
+                mods.iter().map(|m| m.map_as_str()).collect()
+            }),
             extra_fields: self.extra_fields.clone(),
         }
     }

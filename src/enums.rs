@@ -125,6 +125,19 @@ pub enum EventType {
     #[strum(to_string = "Weather_Pollen")]
     #[serde(rename = "Weather_Pollen")]
     WeatherPollen,
+
+    // Season 17
+    #[strum(to_string = "Weather_SolarEclipseCountdown")]
+    #[serde(rename = "Weather_SolarEclipseCountdown")]
+    WeatherSolarEclipseCountdown,
+    #[strum(to_string = "Weather_SolarEclipse")]
+    #[serde(rename = "Weather_SolarEclipse")]
+    WeatherSolarEclipse,
+
+    // Season 18
+    #[strum(to_string = "Weather_Judgment")]
+    #[serde(rename = "Weather_Judgment")]
+    WeatherJudgment,
 }
 
 /// Top or bottom of an inning.
@@ -1309,6 +1322,8 @@ pub enum FeedEventType {
     Election,
     Boon,
     Retirement,
+    Rebirth,
+    Modification,
 }
 
 #[derive(
@@ -1405,6 +1420,9 @@ pub enum Day {
     PostseasonPreview,
     #[serde(rename = "Superstar Game")]
     SuperstarGame,
+    // Most of the time this is identified as superstar break or superstar day N
+    #[serde(rename = "Home Run Challenge")]
+    HomeRunChallenge,
     Holiday,
     Preseason,
     Election,
@@ -1490,6 +1508,7 @@ impl Display for Day {
             Self::Event => write!(f, "Event"),
             Self::SuperstarGame => write!(f, "Superstar Game"),
             Self::Offseason => write!(f, "Offseason"),
+            Self::HomeRunChallenge => write!(f, "Home Run Challenge"),
         }
     }
 }

@@ -108,6 +108,10 @@ impl DayEquivalent {
                 day: 255,
                 offset: 2,
             },
+            Day::HomeRunChallenge => DayEquivalent {
+                day: 120,
+                offset: 2,
+            }
         }
     }
 }

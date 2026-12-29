@@ -22,6 +22,9 @@ use reqwest::blocking::Client;
 use strum::IntoDiscriminant;
 use tracing::{info, span::EnteredSpan, Level};
 use tracing_subscriber::{fmt::writer::MakeWriterExt, layer::SubscriberExt};
+use mmolb_parsing::feed_event::FeedEvent;
+use mmolb_parsing::player_feed::ParsedPlayerFeedEventText;
+use mmolb_parsing::team_feed::ParsedTeamFeedEventText;
 
 #[derive(Serialize, Deserialize)]
 pub struct FreeCashewResponse<T> {
@@ -36,6 +39,25 @@ pub struct EntityResponse<T> {
     pub valid_from: String,
     pub valid_to: Option<String>,
     pub data: T,
+}
+
+#[derive(Serialize, Deserialize)]
+pub struct FeedEventResponse<T> {
+    pub event_id: String,
+    pub subject_type: String,
+    pub subject_id: String,
+    pub timestamp: String,
+    pub data: T,
+}
+
+#[derive(Serialize, Deserialize)]
+pub enum EitherResponse<T> {
+    // Unfortunately serde sees this as a 1-tuple, meaning if we try to use
+    // untagged it will fail because it doesn't match the 1-tuple, it matches
+    // the thing inside it. #[serde(transparent)] allows solving this problem
+    // in other contexts but doesn't appear to be supported in this context.
+    Entity(EntityResponse<T>),
+    FeedEvent(FeedEventResponse<T>),
 }
 
 #[derive(Serialize, Deserialize)]
@@ -108,7 +130,7 @@ struct Args {
     output_folder: Option<String>,
 }
 
-#[derive(ValueEnum, Clone, Default, Debug, Copy)]
+#[derive(ValueEnum, Clone, Default, Debug, Copy, PartialEq, Eq)]
 enum Kind {
     #[default]
     Game,
@@ -118,6 +140,8 @@ enum Kind {
     TeamFeed,
     GameFeed,
     Time,
+    TeamEvent,
+    PlayerEvent,
 }
 
 impl Kind {
@@ -130,6 +154,15 @@ impl Kind {
             Kind::TeamFeed => "team_feed",
             Kind::GameFeed => "game_feed",
             Kind::Time => "time",
+            Kind::TeamEvent => "team", // for feed_event api, this is subject_type
+            Kind::PlayerEvent => "player", // for feed_event api, this is subject_type
+        }
+    }
+
+    fn is_single_feed_event(&self) -> bool {
+        match self {
+            Kind::TeamEvent | Kind::PlayerEvent => true,
+            _ => false,
         }
     }
 }
@@ -163,7 +196,7 @@ impl<'a> Fetch<'a> {
 }
 
 impl Iterator for Fetch<'_> {
-    type Item = Vec<EntityResponse<Box<serde_json::value::RawValue>>>;
+    type Item = Vec<EitherResponse<Box<serde_json::value::RawValue>>>;
     fn next(&mut self) -> Option<Self::Item> {
         let Fetch {
             client,
@@ -186,7 +219,7 @@ impl Iterator for Fetch<'_> {
         info!("{response:?}");
         let response = serde_json::from_reader::<
             _,
-            FreeCashewResponse<EntityResponse<Box<serde_json::value::RawValue>>>,
+            FreeCashewResponse<EitherResponse<Box<serde_json::value::RawValue>>>,
         >(response)
         .unwrap();
         info!(
@@ -229,7 +262,9 @@ fn main() {
     } else {
         "https://freecashe.ws/api/chron/v0"
     };
-    let endpoint = if args.versions {
+    let endpoint = if args.kind.is_single_feed_event() {
+        format!("{endpoint}/feed_events")
+    } else if args.versions {
         format!("{endpoint}/versions")
     } else {
         format!("{endpoint}/entities")
@@ -256,19 +291,42 @@ fn main() {
     if let Some(id) = &args.id {
         let kind = args.kind.as_chron_kind();
         let client = Client::builder().timeout(None).build().unwrap();
-        let url = format!("{endpoint}?kind={kind}&id={id}");
-        let entities = client
-            .get(&url)
+        let url = if args.kind.is_single_feed_event() {
+            format!("{endpoint}?subject_type={kind}&event_id={id}")
+        } else {
+            format!("{endpoint}?kind={kind}&id={id}")
+        };
+
+        let json_str = client.get(url)
             .send()
             .unwrap()
-            .json::<FreeCashewResponse<EntityResponse<Box<serde_json::value::RawValue>>>>()
+            .error_for_status()
             .unwrap()
-            .items;
+            .text()
+            .unwrap();
+        let des = &mut serde_json::Deserializer::from_str(&json_str);
+        let entities_obj = if args.kind.is_single_feed_event() {
+            let entities_obj: FreeCashewResponse<FeedEventResponse<Box<serde_json::value::RawValue>>> =
+                serde_path_to_error::deserialize(des).unwrap();
+            FreeCashewResponse {
+                items: entities_obj.items.into_iter().map(|e| EitherResponse::FeedEvent(e)).collect(),
+                next_page: entities_obj.next_page,
+            }
+        } else {
+            let entities_obj: FreeCashewResponse<EntityResponse<Box<serde_json::value::RawValue>>> =
+                serde_path_to_error::deserialize(des).unwrap();
+            FreeCashewResponse {
+                items: entities_obj.items.into_iter().map(|e| EitherResponse::Entity(e)).collect(),
+                next_page: entities_obj.next_page,
+            }
+        };
+        let entities = entities_obj.items;
+
         if entities.is_empty() {
             tracing::error!("Didn't find any entities");
         }
-        for game in entities.into_iter() {
-            func(&args, game, true, event_variants.as_mut());
+        for entity in entities.into_iter() {
+            func(&args, entity, true, event_variants.as_mut());
         }
         return;
     }
@@ -308,7 +366,7 @@ fn main() {
 
 fn get_func<'a, 'b>() -> impl Fn(
     &'a Args,
-    EntityResponse<Box<serde_json::value::RawValue>>,
+    EitherResponse<Box<serde_json::value::RawValue>>,
     bool,
     Option<&'b mut HashSet<String>>,
 ) + 'a {
@@ -338,44 +396,67 @@ fn get_func<'a, 'b>() -> impl Fn(
         ),
         Kind::GameFeed => todo!(),
         Kind::Time => ingest(response, args, progress_report, event_variants, time_inner),
+        Kind::TeamEvent => ingest(
+            response,
+            args,
+            progress_report,
+            event_variants,
+            team_event_inner,
+        ),
+        Kind::PlayerEvent => ingest(
+            response,
+            args,
+            progress_report,
+            event_variants,
+            player_event_inner,
+        ),
     }
 }
 
 fn ingest<T: for<'a> Deserialize<'a> + Serialize>(
-    response: EntityResponse<Box<serde_json::value::RawValue>>,
+    response: EitherResponse<Box<serde_json::value::RawValue>>,
     args: &Args,
     progress_report: bool,
     event_variants: Option<&mut HashSet<String>>,
     inner_checks: impl Fn(
         T,
-        EntityResponse<Box<serde_json::value::RawValue>>,
+        EitherResponse<Box<serde_json::value::RawValue>>,
         &Args,
         Option<&mut HashSet<String>>,
     ) -> EnteredSpan,
 ) {
+    let (entity_id, valid_from, data) = match &response {
+        EitherResponse::Entity(e) => {
+            (&e.entity_id, &e.valid_from, e.data.as_ref())
+        }
+        EitherResponse::FeedEvent(e) => {
+            (&e.event_id, &e.timestamp, e.data.as_ref())
+        }
+    };
+
     let _ingest_guard = tracing::span!(
         Level::INFO,
         "Entity Ingest",
-        entity_id = response.entity_id,
-        valid_from = response.valid_from,
+        entity_id = entity_id,
+        valid_from = valid_from,
     )
     .entered();
 
     let entity: T = if !args.no_path_to_error {
-        let des = response.data.as_ref().into_deserializer();
+        let des = data.into_deserializer();
         serde_path_to_error::deserialize(des)
-            .map_err(|e| format!("Failed to deserialize {}, {e}", response.entity_id))
-            .expect(&response.entity_id)
+            .map_err(|e| format!("Failed to deserialize {}, {e}", entity_id))
+            .expect(&entity_id)
     } else {
-        T::deserialize(response.data.as_ref().into_deserializer())
-            .map_err(|e| format!("Failed to deserialize {}, {e:?}", response.entity_id))
-            .expect(&response.entity_id)
+        T::deserialize(data.into_deserializer())
+            .map_err(|e| format!("Failed to deserialize {}, {e:?}", entity_id))
+            .expect(&entity_id)
     };
 
-    let valid_from = response.valid_from.clone();
+    let valid_from = valid_from.clone();
 
     if !args.no_round_trip {
-        let data = serde_json::Value::deserialize(response.data.into_deserializer()).unwrap();
+        let data = serde_json::Value::deserialize(data.into_deserializer()).unwrap();
         let round_tripped = serde_json::to_value(&entity).unwrap();
 
         let diff = serde_json_diff::values(data, round_tripped);
@@ -398,7 +479,7 @@ fn ingest<T: for<'a> Deserialize<'a> + Serialize>(
 
 fn time_inner(
     _time: Time,
-    _response: EntityResponse<Box<serde_json::value::RawValue>>,
+    _response: EitherResponse<Box<serde_json::value::RawValue>>,
     _args: &Args,
     _event_variants: Option<&mut HashSet<String>>,
 ) -> EnteredSpan {
@@ -408,7 +489,7 @@ fn time_inner(
 
 fn player_inner(
     player: Player,
-    response: EntityResponse<Box<serde_json::value::RawValue>>,
+    response: EitherResponse<Box<serde_json::value::RawValue>>,
     args: &Args,
     _event_variants: Option<&mut HashSet<String>>,
 ) -> EnteredSpan {
@@ -422,6 +503,12 @@ fn player_inner(
         }
     )
     .entered();
+
+    let EitherResponse::Entity(response) = response else {
+        tracing::error!("Player response must be an Entity");
+        return _player_span_guard;
+    };
+
     let mut output = args
         .output_folder
         .as_ref()
@@ -466,11 +553,17 @@ fn player_inner(
 
 fn team_inner(
     team: Team,
-    response: EntityResponse<Box<serde_json::value::RawValue>>,
+    response: EitherResponse<Box<serde_json::value::RawValue>>,
     args: &Args,
     _event_variants: Option<&mut HashSet<String>>,
 ) -> EnteredSpan {
     let _team_span_guard = tracing::span!(Level::INFO, "Team", name = team.name).entered();
+
+    let EitherResponse::Entity(response) = response else {
+        tracing::error!("Team response must be an Entity");
+        return _team_span_guard;
+    };
+
     let mut output = args
         .output_folder
         .as_ref()
@@ -516,7 +609,7 @@ fn team_inner(
 
 fn game_inner(
     game: Game,
-    response: EntityResponse<Box<serde_json::value::RawValue>>,
+    response: EitherResponse<Box<serde_json::value::RawValue>>,
     args: &Args,
     mut event_variants: Option<&mut HashSet<String>>,
 ) -> EnteredSpan {
@@ -528,6 +621,11 @@ fn game_inner(
         scale = format!("{:?}", game.league_scale)
     )
     .entered();
+
+    let EitherResponse::Entity(response) = response else {
+        tracing::error!("Game response must be an Entity");
+        return _game_guard;
+    };
 
     let mut output = args
         .output_folder
@@ -600,11 +698,17 @@ fn game_inner(
 
 fn player_feed_inner(
     feed: PlayerFeed,
-    response: EntityResponse<Box<serde_json::value::RawValue>>,
+    response: EitherResponse<Box<serde_json::value::RawValue>>,
     args: &Args,
     _event_variants: Option<&mut HashSet<String>>,
 ) -> EnteredSpan {
     let _player_feed_span_guard = tracing::span!(Level::INFO, "Player Feed").entered();
+
+    let EitherResponse::Entity(response) = response else {
+        tracing::error!("Player feed response must be an Entity. (Note: Player feed is different from player event)");
+        return _player_feed_span_guard;
+    };
+
     let mut output = args
         .output_folder
         .as_ref()
@@ -649,11 +753,17 @@ fn player_feed_inner(
 
 fn team_feed_inner(
     feed: TeamFeed,
-    response: EntityResponse<Box<serde_json::value::RawValue>>,
+    response: EitherResponse<Box<serde_json::value::RawValue>>,
     args: &Args,
     _event_variants: Option<&mut HashSet<String>>,
 ) -> EnteredSpan {
     let _team_feed_span_guard = tracing::span!(Level::INFO, "Team Feed").entered();
+
+    let EitherResponse::Entity(response) = response else {
+        tracing::error!("Team feed response must be an Entity. (Note: Team feed is different from team event)");
+        return _team_feed_span_guard;
+    };
+
     let mut output = args
         .output_folder
         .as_ref()
@@ -694,6 +804,97 @@ fn team_feed_inner(
         drop(_event_span_guard);
     }
     _team_feed_span_guard
+}
+
+fn team_event_inner(
+    event: FeedEvent,
+    response: EitherResponse<Box<serde_json::value::RawValue>>,
+    args: &Args,
+    _event_variants: Option<&mut HashSet<String>>,
+) -> EnteredSpan {
+    let _team_event_span_guard = tracing::span!(Level::INFO, "Team Feed Event").entered();
+
+    let EitherResponse::FeedEvent(response) = response else {
+        tracing::error!("Team event response must be a Feed Event. (Note: Team event is different from team feed)");
+        return _team_event_span_guard;
+    };
+
+    let mut output = args
+        .output_folder
+        .as_ref()
+        .map(|folder| File::create(format!("{folder}/{}.json", response.event_id)).unwrap());
+
+    let parsed_text = parse_team_feed_event(&event);
+    if let ParsedTeamFeedEventText::ParseError { error, text: _ } = &parsed_text {
+        tracing::error!(
+            "Feed event parse failed: {error:?}"
+        )
+    }
+
+    if tracing::enabled!(Level::WARN) {
+        let unparsed = parsed_text.unparse(&event);
+        if event.text != unparsed {
+            tracing::warn!(
+                "Feed event round trip failure expected:\n'{}'\nGot:\n'{}'",
+                event.text,
+                unparsed
+            );
+        }
+    }
+
+    if args.verbose {
+        info!("{:?} ({})", parsed_text, event.text);
+    }
+
+    if let Some(f) = &mut output {
+        writeln!(f, "{}", serde_json::to_string(&parsed_text).unwrap()).unwrap();
+    }
+    _team_event_span_guard
+}
+
+fn player_event_inner(
+    event: FeedEvent,
+    response: EitherResponse<Box<serde_json::value::RawValue>>,
+    args: &Args,
+    _event_variants: Option<&mut HashSet<String>>,
+) -> EnteredSpan {
+    let _player_event_span_guard = tracing::span!(Level::INFO, "Player Feed Event").entered();
+
+    let EitherResponse::FeedEvent(response) = response else {
+        tracing::error!("Player event response must be a Feed Event. (Note: Player event is different from player feed)");
+        return _player_event_span_guard;
+    };
+
+    let mut output = args
+        .output_folder
+        .as_ref()
+        .map(|folder| File::create(format!("{folder}/{}.json", response.event_id)).unwrap());
+
+    let parsed_text = parse_player_feed_event(&event);
+    if let ParsedPlayerFeedEventText::ParseError { error, text: _ } = &parsed_text {
+        tracing::error!(
+            "Feed event parse failed: {error:?}"
+        )
+    }
+    if tracing::enabled!(Level::WARN) {
+        let unparsed = parsed_text.unparse(&event);
+        if event.text != unparsed {
+            tracing::warn!(
+                "Feed event round trip failure expected:\n'{}'\nGot:\n'{}'",
+                event.text,
+                unparsed
+            );
+        }
+    }
+
+    if args.verbose {
+        info!("{:?} ({})", parsed_text, event.text);
+    }
+
+    if let Some(f) = &mut output {
+        writeln!(f, "{}", serde_json::to_string(&parsed_text).unwrap()).unwrap();
+    }
+    _player_event_span_guard
 }
 
 fn check<S>(event: &ParsedEventMessage<S>) -> String {
@@ -808,9 +1009,11 @@ fn check<S>(event: &ParsedEventMessage<S>) -> String {
             wither,
             efflorescence,
             assassinations,
+            temporary_corruption,
+            wither_eruption,
         } => {
             format!(
-                "steals: {}, cheer: {}, aurora_photos: {}, ejection: {}, door_prizes: {}, wither: {}, efflorescence: {}, assassinations: {}",
+                "steals: {}, cheer: {}, aurora_photos: {}, ejection: {}, door_prizes: {}, wither: {}, efflorescence: {}, assassinations: {}, temporary_corruption: {}, wither_eruption: {}",
                 steals.len(),
                 cheer.is_some(),
                 aurora_photos.is_some(),
@@ -819,6 +1022,8 @@ fn check<S>(event: &ParsedEventMessage<S>) -> String {
                 wither.is_some(),
                 efflorescence.len(),
                 assassinations.len(),
+                temporary_corruption.is_some(),
+                wither_eruption.is_some(),
             )
         }
         ParsedEventMessage::Strike {
@@ -833,9 +1038,11 @@ fn check<S>(event: &ParsedEventMessage<S>) -> String {
             efflorescence,
             surprise_strike,
             assassinations,
+            temporary_corruption,
+            wither_eruption,
         } => {
             format!(
-                "strike: {strike}, steals: {}, cheer: {}, aurora_photos: {}, ejection: {}, door_prizes: {}, wither: {}, efflorescence: {}, surprise_strike: {}, assassinations: {}",
+                "strike: {strike}, steals: {}, cheer: {}, aurora_photos: {}, ejection: {}, door_prizes: {}, wither: {}, efflorescence: {}, surprise_strike: {}, assassinations: {}, temporary_corruption: {}, wither_eruption: {}",
                 steals.len(),
                 cheer.is_some(),
                 aurora_photos.is_some(),
@@ -845,6 +1052,8 @@ fn check<S>(event: &ParsedEventMessage<S>) -> String {
                 efflorescence.len(),
                 surprise_strike,
                 assassinations.len(),
+                temporary_corruption.is_some(),
+                wither_eruption.is_some(),
             )
         }
         ParsedEventMessage::Foul {
@@ -857,9 +1066,11 @@ fn check<S>(event: &ParsedEventMessage<S>) -> String {
             wither,
             efflorescence,
             assassinations,
+            temporary_corruption,
+            wither_eruption,
         } => {
             format!(
-                "foul: {foul}, steals: {}, cheer: {}, aurora_photos: {}, door_prizes: {}, wither: {}, efflorescence: {}, assassinations: {}",
+                "foul: {foul}, steals: {}, cheer: {}, aurora_photos: {}, door_prizes: {}, wither: {}, efflorescence: {}, assassinations: {}, temporary_corruption: {}, wither_eruption: {}",
                 steals.len(),
                 cheer.is_some(),
                 aurora_photos.is_some(),
@@ -867,6 +1078,8 @@ fn check<S>(event: &ParsedEventMessage<S>) -> String {
                 wither.is_some(),
                 efflorescence.len(),
                 assassinations.len(),
+                temporary_corruption.is_some(),
+                wither_eruption.is_some(),
             )
         }
         ParsedEventMessage::Walk {
@@ -878,15 +1091,19 @@ fn check<S>(event: &ParsedEventMessage<S>) -> String {
             ejection,
             wither,
             assassinations,
+            temporary_corruption,
+            wither_eruption,
         } => {
             format!(
-                "scores: {}, cheer: {}, aurora_photos: {}, ejection: {}, wither: {}, assassinations: {}",
+                "scores: {}, cheer: {}, aurora_photos: {}, ejection: {}, wither: {}, assassinations: {}, temporary_corruption: {}, wither_eruption: {}",
                 scores.len(),
                 cheer.is_some(),
                 aurora_photos.is_some(),
                 ejection.is_some(),
                 wither.is_some(),
                 assassinations.len(),
+                temporary_corruption.is_some(),
+                wither_eruption.is_some(),
             )
         }
         ParsedEventMessage::HitByPitch {
@@ -899,8 +1116,19 @@ fn check<S>(event: &ParsedEventMessage<S>) -> String {
             door_prizes,
             wither,
             efflorescence,
+            temporary_corruption,
         } => {
-            format!("scores: {}, cheer: {}, aurora_photos: {}, ejection: {}, door_prizes: {}, wither: {}, efflorescence: {}", scores.len(), cheer.is_some(), aurora_photos.is_some(), ejection.is_some(), door_prizes.len(), wither.is_some(), efflorescence.len())
+            format!(
+                "scores: {}, cheer: {}, aurora_photos: {}, ejection: {}, door_prizes: {}, wither: {}, efflorescence: {}, temporary_corruption: {}",
+                scores.len(),
+                cheer.is_some(),
+                aurora_photos.is_some(),
+                ejection.is_some(),
+                door_prizes.len(),
+                wither.is_some(),
+                efflorescence.len(),
+                temporary_corruption.is_some(),
+            )
         }
         ParsedEventMessage::FairBall {
             batter: _,
@@ -911,14 +1139,18 @@ fn check<S>(event: &ParsedEventMessage<S>) -> String {
             door_prizes,
             efflorescence,
             assassinations,
+            temporary_corruption,
+            wither_eruption,
         } => {
             format!(
-                "fair_ball_type: {fair_ball_type}, destination: {destination}, cheer: {}, aurora_photos: {}, door_prizes: {}, efflorescence: {}, assassinations: {}",
+                "fair_ball_type: {fair_ball_type}, destination: {destination}, cheer: {}, aurora_photos: {}, door_prizes: {}, efflorescence: {}, assassinations: {}, temporary_corruption: {}, wither_eruption: {}",
                 cheer.is_some(),
                 aurora_photos.is_some(),
                 door_prizes.len(),
                 efflorescence.len(),
                 assassinations.len(),
+                temporary_corruption.is_some(),
+                wither_eruption.is_some(),
             )
         }
         ParsedEventMessage::StrikeOut {
@@ -931,9 +1163,11 @@ fn check<S>(event: &ParsedEventMessage<S>) -> String {
             ejection,
             wither,
             assassinations,
+            temporary_corruption,
+            wither_eruption,
         } => {
             format!(
-                "foul: {}, strike: {strike}, steals: {}, cheer: {}, aurora_photos: {}, ejection: {}, wither: {}, assassinations: {}",
+                "foul: {}, strike: {strike}, steals: {}, cheer: {}, aurora_photos: {}, ejection: {}, wither: {}, assassinations: {}, temporary_corruption: {}, wither_eruption: {}",
                 foul.as_ref().map(FoulType::to_string).unwrap_or_else(|| "False".to_string()),
                 steals.len(),
                 cheer.is_some(),
@@ -941,6 +1175,8 @@ fn check<S>(event: &ParsedEventMessage<S>) -> String {
                 ejection.is_some(),
                 wither.is_some(),
                 assassinations.len(),
+                temporary_corruption.is_some(),
+                wither_eruption.is_some(),
             )
         }
         ParsedEventMessage::BatterToBase {

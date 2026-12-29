@@ -165,7 +165,7 @@ pub struct Player {
         skip_serializing_if = "AddedLaterResult::is_err"
     )]
     #[serde_as(as = "SometimesMissingHelper<_>")]
-    pub greater_boons: AddedLaterResult<Vec<Modification>>,
+    pub greater_boons: AddedLaterResult<Vec<Modification<String>>>,
     pub lesser_boon: BoonCollection,
     // See comment on `greater_boons`
     #[serde(
@@ -173,8 +173,8 @@ pub struct Player {
         skip_serializing_if = "AddedLaterResult::is_err"
     )]
     #[serde_as(as = "SometimesMissingHelper<_>")]
-    pub lesser_boons: AddedLaterResult<Vec<Modification>>,
-    pub modifications: Vec<Modification>,
+    pub lesser_boons: AddedLaterResult<Vec<Modification<String>>>,
+    pub modifications: Vec<Modification<String>>,
 
     pub likes: String,
     pub dislikes: String,
@@ -296,14 +296,14 @@ pub enum LevelUpChoice {
     },
     LesserBoon {
         id: Uuid,
-        boon: Modification,
+        boon: Modification<String>,
         name: String,
         label: String,
         description: String,
     },
     GreaterBoon {
         id: Uuid,
-        boon: Modification,
+        boon: Modification<String>,
         name: String,
         label: String,
         description: String,
@@ -678,13 +678,25 @@ pub struct ImplicitEquipmentEffect {
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "PascalCase")]
-pub struct Modification {
-    pub emoji: String,
-    pub name: String,
-    pub description: String,
+pub struct Modification<S> {
+    pub emoji: S,
+    pub name: S,
+    pub description: S,
 
     #[serde(flatten, deserialize_with = "extra_fields_deserialize")]
     pub extra_fields: serde_json::Map<String, serde_json::Value>,
+}
+
+impl<S: AsRef<str>> Modification<S> {
+    // WARNING: This clones extra_fields
+    pub fn map_as_str(&self) -> Modification<&str> {
+        Modification {
+            emoji: self.emoji.as_ref(),
+            name: self.emoji.as_ref(),
+            description: self.emoji.as_ref(),
+            extra_fields: self.extra_fields.clone(),
+        }
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -779,8 +791,8 @@ pub enum BoonCollection {
     /// Null
     #[default]
     None,
-    Single(Modification),
-    Many(Vec<Modification>),
+    Single(Modification<String>),
+    Many(Vec<Modification<String>>),
 }
 
 impl BoonCollection {
@@ -826,13 +838,13 @@ impl BoonCollection {
 }
 
 pub enum BoonCollectionIterator {
-    None(std::iter::Empty<Modification>),
-    Single(std::iter::Once<Modification>),
-    Many(std::vec::IntoIter<Modification>),
+    None(std::iter::Empty<Modification<String>>),
+    Single(std::iter::Once<Modification<String>>),
+    Many(std::vec::IntoIter<Modification<String>>),
 }
 
 impl Iterator for BoonCollectionIterator {
-    type Item = Modification;
+    type Item = Modification<String>;
     fn next(&mut self) -> Option<Self::Item> {
         match self {
             BoonCollectionIterator::None(empty) => empty.next(),
@@ -843,13 +855,13 @@ impl Iterator for BoonCollectionIterator {
 }
 
 pub enum BoonCollectionRefIterator<'a> {
-    None(std::iter::Empty<&'a Modification>),
-    Single(std::iter::Once<&'a Modification>),
-    Many(core::slice::Iter<'a, Modification>),
+    None(std::iter::Empty<&'a Modification<String>>),
+    Single(std::iter::Once<&'a Modification<String>>),
+    Many(core::slice::Iter<'a, Modification<String>>),
 }
 
 impl<'a> Iterator for BoonCollectionRefIterator<'a> {
-    type Item = &'a Modification;
+    type Item = &'a Modification<String>;
     fn next(&mut self) -> Option<Self::Item> {
         match self {
             BoonCollectionRefIterator::None(empty) => empty.next(),
@@ -860,13 +872,13 @@ impl<'a> Iterator for BoonCollectionRefIterator<'a> {
 }
 
 pub enum BoonCollectionMutIterator<'a> {
-    None(std::iter::Empty<&'a mut Modification>),
-    Single(std::iter::Once<&'a mut Modification>),
-    Many(core::slice::IterMut<'a, Modification>),
+    None(std::iter::Empty<&'a mut Modification<String>>),
+    Single(std::iter::Once<&'a mut Modification<String>>),
+    Many(core::slice::IterMut<'a, Modification<String>>),
 }
 
 impl<'a> Iterator for BoonCollectionMutIterator<'a> {
-    type Item = &'a mut Modification;
+    type Item = &'a mut Modification<String>;
     fn next(&mut self) -> Option<Self::Item> {
         match self {
             BoonCollectionMutIterator::None(empty) => empty.next(),
@@ -877,7 +889,7 @@ impl<'a> Iterator for BoonCollectionMutIterator<'a> {
 }
 
 impl IntoIterator for BoonCollection {
-    type Item = Modification;
+    type Item = Modification<String>;
     type IntoIter = BoonCollectionIterator;
     fn into_iter(self) -> Self::IntoIter {
         match self {
@@ -893,7 +905,7 @@ impl IntoIterator for BoonCollection {
 }
 
 impl<'a> IntoIterator for &'a BoonCollection {
-    type Item = &'a Modification;
+    type Item = &'a Modification<String>;
     type IntoIter = BoonCollectionRefIterator<'a>;
 
     fn into_iter(self) -> Self::IntoIter {
@@ -902,7 +914,7 @@ impl<'a> IntoIterator for &'a BoonCollection {
 }
 
 impl<'a> IntoIterator for &'a mut BoonCollection {
-    type Item = &'a mut Modification;
+    type Item = &'a mut Modification<String>;
     type IntoIter = BoonCollectionMutIterator<'a>;
 
     fn into_iter(self) -> Self::IntoIter {

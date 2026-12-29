@@ -3,10 +3,9 @@ use std::fmt::Display;
 use itertools::Itertools;
 use serde::{Deserialize, Serialize};
 use serde_with::serde_as;
-
 use crate::enums::{BenchSlot, PositionType, Slot, WithNumberSign};
 use crate::feed_event::{AttributeChange, GreaterAugment};
-use crate::parsed_event::{EmojiPlayer, EmojiTeam, GrowAttributeChange, Item};
+use crate::parsed_event::{EmojiPlayer, EmojiTeam, TeamEndGameIncome, GrowAttributeChange, Item};
 use crate::{
     enums::{Attribute, FeedEventType, ModificationType},
     feed_event::{
@@ -288,6 +287,21 @@ pub enum ParsedTeamFeedEventText<S> {
     GoingHome {
         player_names: [S; 2],
     },
+    CloseCall {
+        player_names: [S; 2],
+    },
+    PlayerRebornWithNewPurpose {
+        player_name: S,
+        new_purpose: [Attribute; 3],
+    },
+    PlayerRebornWithLesserDurability {
+        player_name: S,
+        durability: i32,
+    },
+    PlayerEclipsed {
+        player: EmojiPlayer<S>,
+    },
+    SourcedEndGameIncome(Vec<TeamEndGameIncome<S>>),
 }
 
 impl<S: Display> ParsedTeamFeedEventText<S> {
@@ -579,6 +593,22 @@ impl<S: Display> ParsedTeamFeedEventText<S> {
             }
             ParsedTeamFeedEventText::GoingHome { player_names: [player1, player2] } => {
                 format!("{player1} swapped with {player2} via Going Home.")
+            }
+            ParsedTeamFeedEventText::CloseCall { player_names: [player1, player2] } => {
+                format!("{player1} swapped with {player2} via Close Call.")
+            }
+            ParsedTeamFeedEventText::PlayerRebornWithNewPurpose { player_name, new_purpose } => {
+                let [attr1, attr2, attr3] = new_purpose;
+                format!("{player_name} died and was Reborn with a new purpose: {attr1}, {attr2}, and {attr3}.")
+            }
+            ParsedTeamFeedEventText::PlayerRebornWithLesserDurability { player_name, durability } => {
+                format!("{player_name} was Reborn with {durability} Lesser Durability.")
+            }
+            ParsedTeamFeedEventText::PlayerEclipsed { player } => {
+                format!("{player} was ⚫ Eclipsed!")
+            }
+            ParsedTeamFeedEventText::SourcedEndGameIncome(income) => {
+                income.iter().join(" ")
             }
         }
     }

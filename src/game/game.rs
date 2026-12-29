@@ -62,6 +62,13 @@ pub struct Game {
     #[serde_as(as = "SometimesMissingHelper<_>")]
     pub ballpark_name: AddedLaterResult<String>,
 
+    #[serde(
+        default = "SometimesMissingHelper::default_result",
+        skip_serializing_if = "Result::is_err"
+    )]
+    #[serde_as(as = "SometimesMissingHelper<_>")]
+    pub ballpark_relics: AddedLaterResult<Vec<String>>,
+
     /// TeamID -> PlayerID -> Stat -> Value
     #[serde_as(as = "HashMap<_, HashMap<_, HashMap<MaybeRecognizedHelper<_>, _>>>")]
     pub stats: HashMap<String, HashMap<String, HashMap<MaybeRecognizedResult<GameStat>, i32>>>,
@@ -186,6 +193,72 @@ pub struct Game {
     )]
     #[serde_as(as = "SometimesMissingHelper<HashMap<_, MaybeRecognizedHelper<_>>>")]
     pub temp_flood_pitcher_restore: AddedLaterResult<HashMap<String, MaybeRecognizedResult<Slot>>>,
+
+    #[serde(
+        default = "SometimesMissingHelper::default_result",
+        skip_serializing_if = "Result::is_err"
+    )]
+    #[serde_as(as = "SometimesMissingHelper<_>")]
+    pub uses_ballpark_effects: AddedLaterResult<bool>,
+
+    // Looking at the structure of this, I suspect it changes over the course of
+    // a game, and I don't want to restrict parsing in any way that might cause
+    // an otherwise-valid game to fail to deserialize. So I'm just going to put
+    // it into a generic JSON value container for now.
+    #[serde(
+        default = "SometimesMissingHelper::default_result",
+        skip_serializing_if = "Result::is_err"
+    )]
+    #[serde_as(as = "SometimesMissingHelper<_>")]
+    pub solar_eclipse_contest: AddedLaterResult<serde_json::Value>,
+    #[serde(
+        default = "SometimesMissingHelper::default_result",
+        skip_serializing_if = "Result::is_err"
+    )]
+    #[serde_as(as = "SometimesMissingHelper<_>")]
+    pub solar_eclipse_event: AddedLaterResult<serde_json::Value>,
+    #[serde(
+        default = "SometimesMissingHelper::default_result",
+        skip_serializing_if = "Result::is_err"
+    )]
+    #[serde_as(as = "SometimesMissingHelper<_>")]
+    pub solar_eclipse_return_state: AddedLaterResult<serde_json::Value>,
+    #[serde(
+        default = "SometimesMissingHelper::default_result",
+        skip_serializing_if = "Result::is_err"
+    )]
+    #[serde_as(as = "SometimesMissingHelper<_>")]
+    pub solar_eclipse_triggered: AddedLaterResult<serde_json::Value>,
+    #[serde(
+        default = "SometimesMissingHelper::default_result",
+        skip_serializing_if = "Result::is_err"
+    )]
+    #[serde_as(as = "SometimesMissingHelper<_>")]
+    pub solar_eclipse_winner: AddedLaterResult<serde_json::Value>,
+
+    // This refers to the s18 corruption, which adds a temporary mod
+    #[serde(
+        default = "SometimesMissingHelper::default_result",
+        skip_serializing_if = "Result::is_err"
+    )]
+    #[serde_as(as = "SometimesMissingHelper<_>")]
+    /// id -> boolean
+    pub corrupted_players: AddedLaterResult<HashMap<String, bool>>,
+
+    // Added s18
+    #[serde(
+        default = "SometimesMissingHelper::default_result",
+        skip_serializing_if = "Result::is_err"
+    )]
+    #[serde_as(as = "SometimesMissingHelper<_>")]
+    /// team id -> human-friendly runs display -> runs object
+    pub token_earnings: AddedLaterResult<HashMap<String, HashMap<String, serde_json::Value>>>,  // TODO
+    #[serde(
+        default = "SometimesMissingHelper::default_result",
+        skip_serializing_if = "Result::is_err"
+    )]
+    #[serde_as(as = "SometimesMissingHelper<_>")]
+    pub judgment_law: AddedLaterResult<String>,
 
     #[serde(flatten, deserialize_with = "extra_fields_deserialize")]
     pub extra_fields: serde_json::Map<String, serde_json::Value>,

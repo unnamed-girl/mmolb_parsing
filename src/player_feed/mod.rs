@@ -5,7 +5,7 @@ use serde_with::serde_as;
 
 use crate::enums::{BenchSlot, Day, DurabilityType, Slot};
 use crate::feed_event::PlayerGreaterAugment;
-use crate::parsed_event::{EmojiTeam, GrowAttributeChange, Item};
+use crate::parsed_event::{EmojiPlayer, EmojiTeam, GrowAttributeChange, Item};
 use crate::{
     enums::{Attribute, FeedEventType, ModificationType},
     feed_event::{
@@ -136,6 +136,10 @@ pub enum ParsedPlayerFeedEventText<S> {
     PlayerGrow {
         grow: Grow<S>,
     },
+    PlayerRenamed {
+        previous_name: S,
+        new_name: S,
+    },
     GreaterAugment {
         player_name: S,
         greater_augment: PlayerGreaterAugment,
@@ -238,6 +242,23 @@ pub enum ParsedPlayerFeedEventText<S> {
     },
     GoingHome {
         player_names: [S; 2],
+    },
+    CloseCall {
+        player_names: [S; 2],
+    },
+    PlayerRebornWithNewPurpose {
+        player_name: S,
+        new_purpose: [Attribute; 3],
+    },
+    PlayerRebornWithLesserDurability {
+        player_name: S,
+        durability: i32,
+    },
+    PlayerWonHomeRunChallenge {
+        player_name: S,
+    },
+    PlayerEclipsed {
+        player: EmojiPlayer<S>,
     },
 }
 
@@ -357,6 +378,9 @@ impl<S: Display> ParsedPlayerFeedEventText<S> {
             ParsedPlayerFeedEventText::PlayerGrow { grow } => {
                 format!("{grow}")
             }
+            ParsedPlayerFeedEventText::PlayerRenamed { previous_name, new_name } => {
+                format!("{previous_name} was renamed to {new_name}.")
+            }
             ParsedPlayerFeedEventText::GreaterAugment { player_name, greater_augment } => {
                 match greater_augment {
                     PlayerGreaterAugment::Headliners { attribute } => format!("{player_name} gained +75 {attribute}."),
@@ -454,6 +478,22 @@ impl<S: Display> ParsedPlayerFeedEventText<S> {
             },
             ParsedPlayerFeedEventText::GoingHome { player_names: [player1, player2] } => {
                 format!("{player1} swapped with {player2} via Going Home.")
+            },
+            ParsedPlayerFeedEventText::CloseCall { player_names: [player1, player2] } => {
+                format!("{player1} swapped with {player2} via Close Call.")
+            },
+            ParsedPlayerFeedEventText::PlayerRebornWithNewPurpose { player_name, new_purpose } => {
+                let [attr1, attr2, attr3] = new_purpose;
+                format!("{player_name} died and was Reborn with a new purpose: {attr1}, {attr2}, and {attr3}.")
+            }
+            ParsedPlayerFeedEventText::PlayerRebornWithLesserDurability { player_name, durability } => {
+                format!("{player_name} was Reborn with {durability} Lesser Durability.")
+            }
+            ParsedPlayerFeedEventText::PlayerWonHomeRunChallenge { player_name } => {
+                format!("{player_name} was infused with celestial energy for winning the Home Run Challenge!")
+            }
+            ParsedPlayerFeedEventText::PlayerEclipsed { player } => {
+                format!("{player} was ⚫ Eclipsed!")
             }
         }
     }

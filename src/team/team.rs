@@ -293,7 +293,7 @@ pub struct TeamPlayer {
 
     pub greater_boon: AddedLaterResult<BoonCollection>,
     pub lesser_boon: AddedLaterResult<BoonCollection>,
-    pub modifications: AddedLaterResult<Vec<Modification>>,
+    pub modifications: AddedLaterResult<Vec<Modification<String>>>,
 
     pub level: AddedLaterResult<u32>,
     pub pending_level_ups: AddedLaterResult<Vec<PendingLevelUp>>,

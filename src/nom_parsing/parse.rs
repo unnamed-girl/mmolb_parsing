@@ -3,19 +3,12 @@ use super::{
         all_consuming_sentence_and, base_steal_sentence, bold, destination, emoji_team_eof,
         exclamation, fair_ball_type_verb_name, fielders_eof, fly_ball_type_verb_name,
         now_batting_stats, ordinal_suffix, out, parse_and, parse_terminated, placed_player_eof,
-        score_update, scores_and_advances, scores_sentence, sentence, sentence_eof, verify_name,
+        score_update, scores_and_advances, scores_sentence, sentence, sentence_eof,
     },
     ParsingContext,
 };
-use crate::nom_parsing::shared::{
-    assassination, double_trouble, efflorescences, either_team_emoji, failed_ejection_tail,
-    parse_until_exclamation_point_eof, parse_until_period_eof, side_team, swept_away, wither,
-    Error, IResult,
-};
-use crate::parsed_event::{
-    AugmentedWeather, BasicPitcherSwap, ContainResult, PartyDurabilityLoss, PlacedPlayer,
-    WitherResult,
-};
+use crate::nom_parsing::shared::{assassination, double_trouble, efflorescences, either_team_emoji, failed_ejection_tail, parse_until_exclamation_point_eof, parse_until_period_eof, side_team, swept_away, temporary_corruption, verify_player_name, verify_team_name, wither, wither_eruption, Error, IResult};
+use crate::parsed_event::{AugmentedWeather, BasicPitcherSwap, ContainResult, TeamEndGameIncome, EndGameIncomeSource, PartyDurabilityLoss, PlacedPlayer, WitherResult, LeagueEndGameIncome};
 use crate::{enums::Place, nom_parsing::shared::try_all_consuming_splits_char};
 use crate::{enums::PollenCount, nom_parsing::shared::try_all_consuming_splits_str};
 use crate::{
@@ -39,20 +32,13 @@ use crate::{
     },
     parsed_event::{EmojiPlayer, WeatherConsumptionEvents},
 };
-use nom::{
-    branch::alt,
-    bytes::complete::{tag, take_until},
-    character::complete::{digit1, u16, u8},
-    combinator::{all_consuming, cut, fail, opt, rest, value, verify},
-    error::{context, ParseError},
-    multi::{many0, many1, separated_list1},
-    sequence::{delimited, preceded, separated_pair, terminated},
-    Finish, Parser,
-};
+use nom::{branch::alt, bytes::complete::{tag, take_until}, character::complete::{digit1, u16, u8}, combinator::{all_consuming, cut, fail, opt, rest, value, verify}, error::{context, ParseError}, multi::{many0, many1, separated_list1}, sequence::{delimited, preceded, separated_pair, terminated}, Finish, Parser};
 use nom::{bytes::complete::take_till, character::complete::u32, error::ErrorKind};
 use nom::{character::complete::space0, sequence::pair};
 use phf::phf_map;
 use std::str::FromStr;
+use nom::bytes::take_while;
+use nom::combinator::map_res;
 
 const OVERRIDES: phf::Map<&'static str, phf::Map<u16, ParsedEventMessage<&'static str>>> =
     phf_map!();
@@ -129,6 +115,9 @@ pub fn parse_event<'parse, 'output: 'parse>(
         EventType::WeatherNoisy => weather_noisy().parse(event.message.as_str()),
         EventType::EndGameTokens => end_game_tokens().parse(&event.message),
         EventType::WeatherPollen => weather_pollen().parse(&event.message),
+        EventType::WeatherSolarEclipseCountdown => weather_solar_eclipse_countdown().parse(&event.message),
+        EventType::WeatherSolarEclipse => weather_solar_eclipse(parsing_context).parse(&event.message),
+        EventType::WeatherJudgment => weather_judgment().parse(&event.message),
     }
     .finish()
     .map(|(_, o)| o)
@@ -234,13 +223,13 @@ fn party_one_protected_durability_loss<'parse, 'output: 'parse>(
     |input| {
         let (input, _) = tag(". ").parse(input)?;
         let (input, unprotected_player_name) = parse_terminated(" loses ")
-            .and_then(verify_name)
+            .and_then(verify_player_name)
             .parse(input)?;
         let (input, durability_loss) = u8.parse(input)?;
         let (input, _) = tag(" Durability, but ").parse(input)?;
         let (input, protected_player_name) =
             parse_terminated("'s Prolific Greater Boon protects them from harm.")
-                .and_then(verify_name)
+                .and_then(verify_player_name)
                 .parse(input)?;
 
         Ok((
@@ -277,20 +266,20 @@ fn party_for_attributes<'parse, 'output: 'parse>(
         let (input, _) = tag("<strong>🥳 ").parse(input)?;
         try_all_consuming_splits_str(
             " and ",
-            |pitcher_name_1| verify_name(pitcher_name_1),
+            |pitcher_name_1| verify_player_name(pitcher_name_1),
             |pitcher_name_1, input| {
                 let (input, batter_name_1) = parse_terminated(" are Partying!</strong> ")
-                    .and_then(verify_name)
+                    .and_then(verify_player_name)
                     .parse(input)?;
 
                 let (input, pitcher_name_2) = parse_terminated(" gained +")
-                    .and_then(verify_name)
+                    .and_then(verify_player_name)
                     .parse(input)?;
                 let (input, pitcher_amount_gained) = terminated(u8, tag(" ")).parse(input)?;
                 let (input, pitcher_attribute) =
                     terminated(try_from_word, tag(". ")).parse(input)?;
                 let (input, batter_name_2) = parse_terminated(" gained +")
-                    .and_then(verify_name)
+                    .and_then(verify_player_name)
                     .parse(input)?;
                 let (input, batter_amount_gained) = terminated(u8, tag(" ")).parse(input)?;
                 let (input, batter_attribute) = try_from_word.parse(input)?;
@@ -327,11 +316,11 @@ fn party_for_friends<'parse, 'output: 'parse>(
         let (input, _) = tag("<strong>🥳 ").parse(input)?;
         try_all_consuming_splits_str(
             " and ",
-            |pitcher_name| verify_name(pitcher_name),
+            |pitcher_name| verify_player_name(pitcher_name),
             |pitcher_name, input| {
                 let (input, batter_name) =
                     parse_terminated(" are Partying!</strong> They became Friends!")
-                        .and_then(verify_name)
+                        .and_then(verify_player_name)
                         .parse(input)?;
                 Ok((
                     input,
@@ -470,7 +459,7 @@ fn weather_prosperity<'parse, 'output: 'parse>(
         "Weather Prosperity",
         all_consuming(alt((
             variations,
-            end_game_tokens_inner.map(
+            end_game_tokens_s13.map(
                 |(winning_team, winning_team_income, losing_team, losing_team_income)| {
                     ParsedEventMessage::WeatherProsperityS13 {
                         winning_team,
@@ -498,7 +487,7 @@ fn falling_star<'output>() -> impl MyParser<'output, ParsedEventMessage<&'output
                 tag("<strong>🌠 "),
                 parse_terminated(" is hit by a Falling Star!</strong>"),
             )
-            .and_then(verify_name)
+            .and_then(verify_player_name)
             .map(|player_name| ParsedEventMessage::FallingStar { player_name }),
         ),
     )
@@ -508,11 +497,11 @@ fn weather<'output>() -> impl MyParser<'output, ParsedEventMessage<&'output str>
     let retirement = (
         preceded(
             tag("😇 "),
-            parse_terminated(" retired from MMOLB!").and_then(verify_name),
+            parse_terminated(" retired from MMOLB!").and_then(verify_player_name),
         ),
         opt(preceded(
             tag(" "),
-            parse_terminated(" was called up to take their place.").and_then(verify_name),
+            parse_terminated(" was called up to take their place.").and_then(verify_player_name),
         )),
     );
 
@@ -520,10 +509,10 @@ fn weather<'output>() -> impl MyParser<'output, ParsedEventMessage<&'output str>
         tag("<strong>"),
         alt((
             parse_terminated(" was injured by the extreme force of the impact!")
-                .and_then(verify_name)
+                .and_then(verify_player_name)
                 .map(|name| (name, FallingStarOutcome::Injury)),
             parse_terminated(" is injured by the extreme force of the impact!")
-                .and_then(verify_name)
+                .and_then(verify_player_name)
                 .map(|name| (name, FallingStarOutcome::Injury)),
             retirement.map(|(retired_player_name, replacement_player_name)| {
                 (
@@ -532,28 +521,28 @@ fn weather<'output>() -> impl MyParser<'output, ParsedEventMessage<&'output str>
                 )
             }),
             parse_terminated(" was infused with a glimmer of celestial energy!")
-                .and_then(verify_name)
+                .and_then(verify_player_name)
                 .map(|name| (name, FallingStarOutcome::InfusionI)),
             parse_terminated(" is infused with a glimmer of celestial energy!")
-                .and_then(verify_name)
+                .and_then(verify_player_name)
                 .map(|name| (name, FallingStarOutcome::InfusionI)),
             parse_terminated(" began to glow brightly with celestial energy!")
-                .and_then(verify_name)
+                .and_then(verify_player_name)
                 .map(|name| (name, FallingStarOutcome::InfusionII)),
             parse_terminated(" begins to glow brightly with celestial energy!")
-                .and_then(verify_name)
+                .and_then(verify_player_name)
                 .map(|name| (name, FallingStarOutcome::InfusionII)),
             parse_terminated(" was fully charged with an abundance of celestial energy!")
-                .and_then(verify_name)
+                .and_then(verify_player_name)
                 .map(|name| (name, FallingStarOutcome::InfusionIII)),
             parse_terminated(" is fully charged with an abundance of celestial energy!")
-                .and_then(verify_name)
+                .and_then(verify_player_name)
                 .map(|name| (name, FallingStarOutcome::InfusionIII)),
             preceded(tag("It deflected off "), parse_terminated(" harmlessly."))
-                .and_then(verify_name)
+                .and_then(verify_player_name)
                 .map(|name| (name, FallingStarOutcome::DeflectedHarmlessly)),
             preceded(tag("It deflects off "), parse_terminated(" harmlessly."))
-                .and_then(verify_name)
+                .and_then(verify_player_name)
                 .map(|name| (name, FallingStarOutcome::DeflectedHarmlessly)),
         )),
         tag("</strong>"),
@@ -652,7 +641,7 @@ fn now_batting<'output>() -> impl MyParser<'output, ParsedEventMessage<&'output 
             (
                 preceded(
                     tag("Now batting: "),
-                    parse_terminated(" (").and_then(verify_name),
+                    parse_terminated(" (").and_then(verify_player_name),
                 ),
                 terminated(now_batting_stats, tag(")")),
                 opt(preceded(tag(" "), swept_away)),
@@ -666,7 +655,7 @@ fn now_batting<'output>() -> impl MyParser<'output, ParsedEventMessage<&'output 
                 }),
             // When there are no stats
             (
-                preceded(tag("Now batting: "), verify_name),
+                preceded(tag("Now batting: "), verify_player_name),
                 opt(preceded(tag(" "), swept_away)),
             )
                 .map(
@@ -789,7 +778,7 @@ fn field<'parse, 'output: 'parse>(
         many0(assassination),
         all_consuming_sentence_and(
             (
-                parse_terminated(" grounds out").and_then(verify_name),
+                parse_terminated(" grounds out").and_then(verify_player_name),
                 alt((
                     preceded(tag(" to "), placed_player_eof).map(|fielder| vec![fielder]),
                     preceded(tag(", "), fielders_eof),
@@ -824,7 +813,7 @@ fn field<'parse, 'output: 'parse>(
     let forced_out = all_consuming_sentence_and(
         (
             verify(parse_and(fair_ball_type_verb_name, " "), |(name, _)| {
-                verify_name(name).is_ok()
+                verify_player_name(name).is_ok()
             }),
             preceded(tag(" into a force out, "), fielders_eof),
         ),
@@ -846,7 +835,7 @@ fn field<'parse, 'output: 'parse>(
 
     let reaches_on_fielders_choice_out = all_consuming_sentence_and(
         (
-            parse_terminated(" reaches on a fielder's choice out, ").and_then(verify_name),
+            parse_terminated(" reaches on a fielder's choice out, ").and_then(verify_player_name),
             fielders_eof,
         ),
         (
@@ -870,7 +859,7 @@ fn field<'parse, 'output: 'parse>(
 
     let reaches_on_fielders_choice_error = all_consuming_sentence_and(
         (
-            parse_terminated(" reaches on a fielder's choice, fielded by ").and_then(verify_name),
+            parse_terminated(" reaches on a fielder's choice, fielded by ").and_then(verify_player_name),
             placed_player_eof,
         ),
         (
@@ -880,17 +869,17 @@ fn field<'parse, 'output: 'parse>(
                 tag(" error by "),
                 alt((
                     pair(
-                        parse_terminated(". 🤖 ROBO-UMP ejected ").and_then(verify_name),
+                        parse_terminated(". 🤖 ROBO-UMP ejected ").and_then(verify_player_name),
                         successful_ejection_tail(parsing_context),
                     )
                     .map(|(name, ejection)| (name, Some(ejection))),
                     pair(
                         parse_terminated(". 🤖 ROBO-UMP attempted an ejection, but ")
-                            .and_then(verify_name),
+                            .and_then(verify_player_name),
                         failed_ejection_tail,
                     )
                     .map(|(name, ejection)| (name, Some(ejection))),
-                    verify_name.map(|name| (name, None)),
+                    verify_player_name.map(|name| (name, None)),
                 )),
             )),
         ),
@@ -913,7 +902,7 @@ fn field<'parse, 'output: 'parse>(
 
     let reaches_on_fielders_choice_no_out = all_consuming_sentence_and(
         (
-            parse_terminated(" reaches on a fielder's choice, fielded by ").and_then(verify_name),
+            parse_terminated(" reaches on a fielder's choice, fielded by ").and_then(verify_player_name),
             placed_player_eof,
         ),
         (scores_and_advances, opt(ejection(parsing_context))),
@@ -931,7 +920,7 @@ fn field<'parse, 'output: 'parse>(
 
     let reaches_on_error = all_consuming_sentence_and(
         (
-            parse_terminated(" reaches on a ").and_then(verify_name),
+            parse_terminated(" reaches on a ").and_then(verify_player_name),
             terminated(try_from_word, tag(" error by ")),
             placed_player_eof,
         ),
@@ -957,7 +946,7 @@ fn field<'parse, 'output: 'parse>(
                 parse_terminated(" grounds into a "),
                 parse_terminated(" grounded into a "),
             ))
-            .and_then(verify_name),
+            .and_then(verify_player_name),
             terminated(
                 opt(tag("sacrifice ")).map(|s| s.is_some()),
                 tag("double play, "),
@@ -995,7 +984,7 @@ fn field<'parse, 'output: 'parse>(
         (
             terminated(
                 verify(parse_and(fair_ball_type_verb_name, " "), |(player, _)| {
-                    verify_name(player).is_ok()
+                    verify_player_name(player).is_ok()
                 }),
                 tag(" into a double play, "),
             ),
@@ -1027,8 +1016,8 @@ fn field<'parse, 'output: 'parse>(
     );
 
     let first_baseman_chooses_a_ghost = parse_terminated(" reaches on a fielder's choice out, 1B ")
-        .and_then(verify_name)
-        .and(verify_name)
+        .and_then(verify_player_name)
+        .and(verify_player_name)
         .map(|(batter, first_baseman)| ParsedEventMessage::KnownBug {
             bug: KnownBug::FirstBasemanChoosesAGhost {
                 batter,
@@ -1070,6 +1059,8 @@ fn pitch<'parse, 'output: 'parse>(
         opt(preceded(tag(" "), cheer(parsing_context))),
         door_prizes,
         efflorescences,
+        opt(temporary_corruption),
+        opt(wither_eruption),
     )
         .map(
             |(
@@ -1079,6 +1070,8 @@ fn pitch<'parse, 'output: 'parse>(
                 cheer,
                 door_prizes,
                 efflorescence,
+                temporary_corruption,
+                wither_eruption,
             )| ParsedEventMessage::FairBall {
                 batter,
                 fair_ball_type,
@@ -1088,6 +1081,8 @@ fn pitch<'parse, 'output: 'parse>(
                 door_prizes,
                 efflorescence,
                 assassinations,
+                temporary_corruption,
+                wither_eruption,
             },
         );
 
@@ -1108,14 +1103,16 @@ fn pitch<'parse, 'output: 'parse>(
         .and(opt(preceded(tag(" "), cheer(parsing_context))))
         .and(opt(ejection(parsing_context)))
         .and(opt(wither(parsing_context)))
+        .and(opt(temporary_corruption))
+        .and(opt(wither_eruption))
         .map(
-            |(
+            |(((
                 (
                     ((((assassinations, foul, (batter, strike)), steals), aurora_photos), cheer),
                     ejection,
                 ),
                 wither,
-            )| {
+            ), temporary_corruption), wither_eruption)| {
                 ParsedEventMessage::StrikeOut {
                     foul,
                     batter,
@@ -1126,6 +1123,8 @@ fn pitch<'parse, 'output: 'parse>(
                     ejection,
                     wither,
                     assassinations,
+                    temporary_corruption,
+                    wither_eruption,
                 }
             },
         );
@@ -1142,14 +1141,15 @@ fn pitch<'parse, 'output: 'parse>(
     .and(door_prizes)
     .and(opt(wither(parsing_context)))
     .and(efflorescences)
+    .and(opt(temporary_corruption))
     .map(
-        |(
+        |((
             (
                 (((((batter, (scores, advances)), aurora_photos), cheer), ejection), door_prizes),
                 wither,
             ),
             efflorescence,
-        )| ParsedEventMessage::HitByPitch {
+        ), temporary_corruption)| ParsedEventMessage::HitByPitch {
             batter,
             scores,
             advances,
@@ -1159,6 +1159,7 @@ fn pitch<'parse, 'output: 'parse>(
             door_prizes,
             wither,
             efflorescence,
+            temporary_corruption,
         },
     );
 
@@ -1172,14 +1173,16 @@ fn pitch<'parse, 'output: 'parse>(
         .and(opt(preceded(tag(" "), cheer(parsing_context))))
         .and(opt(ejection(parsing_context)))
         .and(opt(wither(parsing_context)))
+        .and(opt(temporary_corruption))
+        .and(opt(wither_eruption))
         .map(
-            |(
+            |(((
                 (
                     ((((assassinations, batter), (scores, advances)), aurora_photos), cheer),
                     ejection,
                 ),
                 wither,
-            )| {
+            ), temporary_corruption), wither_eruption)| {
                 ParsedEventMessage::Walk {
                     batter,
                     scores,
@@ -1189,6 +1192,8 @@ fn pitch<'parse, 'output: 'parse>(
                     ejection,
                     wither,
                     assassinations,
+                    temporary_corruption,
+                    wither_eruption,
                 }
             },
         );
@@ -1202,8 +1207,10 @@ fn pitch<'parse, 'output: 'parse>(
         .and(door_prizes)
         .and(opt(wither(parsing_context)))
         .and(efflorescences)
+        .and(opt(temporary_corruption))
+        .and(opt(wither_eruption))
         .map(
-            |(
+            |(((
                 (
                     (
                         (((((assassinations, count), steals), aurora_photos), cheer), ejection),
@@ -1212,7 +1219,7 @@ fn pitch<'parse, 'output: 'parse>(
                     wither,
                 ),
                 efflorescence,
-            )| ParsedEventMessage::Ball {
+            ), temporary_corruption), wither_eruption)| ParsedEventMessage::Ball {
                 steals,
                 count,
                 cheer,
@@ -1222,6 +1229,8 @@ fn pitch<'parse, 'output: 'parse>(
                 wither,
                 efflorescence,
                 assassinations,
+                temporary_corruption,
+                wither_eruption,
             },
         );
 
@@ -1238,8 +1247,10 @@ fn pitch<'parse, 'output: 'parse>(
         .and(door_prizes)
         .and(opt(wither(parsing_context)))
         .and(efflorescences)
+        .and(opt(temporary_corruption))
+        .and(opt(wither_eruption))
         .map(
-            |(
+            |(((
                 (
                     (
                         (
@@ -1257,7 +1268,7 @@ fn pitch<'parse, 'output: 'parse>(
                     wither,
                 ),
                 efflorescence,
-            )| ParsedEventMessage::Strike {
+            ), temporary_corruption), wither_eruption)| ParsedEventMessage::Strike {
                 strike,
                 steals,
                 count,
@@ -1269,6 +1280,8 @@ fn pitch<'parse, 'output: 'parse>(
                 efflorescence,
                 surprise_strike,
                 assassinations,
+                temporary_corruption,
+                wither_eruption,
             },
         );
 
@@ -1281,8 +1294,10 @@ fn pitch<'parse, 'output: 'parse>(
         .and(door_prizes)
         .and(opt(wither(parsing_context)))
         .and(efflorescences)
+        .and(opt(temporary_corruption))
+        .and(opt(wither_eruption))
         .map(
-            |(
+            |(((
                 (
                     (
                         (((((assassinations, foul), count), steals), aurora_photos), cheer),
@@ -1291,7 +1306,7 @@ fn pitch<'parse, 'output: 'parse>(
                     wither,
                 ),
                 efflorescence,
-            )| ParsedEventMessage::Foul {
+            ), temporary_corruption), wither_eruption) | ParsedEventMessage::Foul {
                 foul,
                 steals,
                 count,
@@ -1301,6 +1316,8 @@ fn pitch<'parse, 'output: 'parse>(
                 wither,
                 efflorescence,
                 assassinations,
+                temporary_corruption,
+                wither_eruption,
             },
         );
 
@@ -1329,12 +1346,12 @@ fn pitching_matchup<'parse, 'output: 'parse>(
                 separated_pair(
                     parsing_context.away_emoji_team.parser(),
                     tag(" "),
-                    parse_terminated(" vs. ").and_then(verify_name),
+                    parse_terminated(" vs. ").and_then(verify_team_name),
                 ),
                 separated_pair(
                     parsing_context.home_emoji_team.parser(),
                     tag(" "),
-                    verify_name,
+                    verify_team_name,
                 ),
             )
                 .map(|((away_team, away_pitcher), (home_team, home_pitcher))| {
@@ -1393,7 +1410,7 @@ fn inning_start<'parse, 'output: 'parse>(
         let keep_pitcher = sentence(separated_pair(
             pitching_team_emoji,
             tag(" "),
-            parse_terminated(" pitching").and_then(verify_name),
+            parse_terminated(" pitching").and_then(verify_player_name),
         ))
         .map(|(emoji, name)| StartOfInningPitcher::Same { emoji, name });
 
@@ -1449,10 +1466,10 @@ fn inning_start<'parse, 'output: 'parse>(
             let (input, _) = pitching_emoji_team.parse(input)?;
             let (input, _) = tag(" ").parse(input)?;
             let (input, incoming_pitcher_name) = parse_terminated(" pitching. ")
-                .and_then(verify_name)
+                .and_then(verify_player_name)
                 .parse(input)?;
             let (input, swept_pitcher_name) = parse_terminated(" was swept away in the 🌊 Flood!")
-                .and_then(verify_name)
+                .and_then(verify_player_name)
                 .parse(input)?;
             let (input, preemption) = opt(preempting_pitcher).parse(input)?;
 
@@ -1555,11 +1572,11 @@ fn parse_mound_visit_pitcher_swap<'parse, 'output: 'parse>(
 > + 'parse {
     let leaves_player = |i| {
         if parsing_context.before(Breakpoints::S2D152) {
-            (terminated(try_from_word, tag(" ")), verify_name)
+            (terminated(try_from_word, tag(" ")), verify_player_name)
                 .map(|(place, name)| (Some(place), name))
                 .parse(i)
         } else {
-            (opt(terminated(try_from_word, tag(" "))), verify_name)
+            (opt(terminated(try_from_word, tag(" "))), verify_player_name)
                 .map(|(place, name)| (place, name))
                 .parse(i)
         }
@@ -1776,10 +1793,10 @@ fn wither_contain<'parse, 'output: 'parse>(
 
         let (input, _) = tag(", and Contained ").parse(input)?;
         let (input, contained_player_name) = parse_terminated(". They were replaced by ")
-            .and_then(verify_name)
+            .and_then(verify_player_name)
             .parse(input)?;
         let (input, replacement_player_name) =
-            parse_until_period_eof.and_then(verify_name).parse(input)?;
+            parse_until_period_eof.and_then(verify_player_name).parse(input)?;
 
         Ok((
             input,
@@ -1803,7 +1820,7 @@ fn wither_contain_failed<'parse, 'output: 'parse>(
 
         let (input, _) = tag(", and tried to Contain ").parse(input)?;
         let (input, target_player_name) = parse_terminated(", but they wouldn't budge.")
-            .and_then(verify_name)
+            .and_then(verify_player_name)
             .parse(input)?;
 
         Ok((input, ContainResult::FailedContain { target_player_name }))
@@ -1860,6 +1877,8 @@ fn weather_consumption<'parse, 'output: 'parse>(
             weather_consumption_consumes(parsing_context),
             weather_consumption_end_contest(),
             weather_consumption_end_contest_tie(),
+            weather_consumption_end_contest_simple(),
+            weather_consumption_end_contest_simple_tie(),
         ))
         .parse(input)?;
 
@@ -1913,7 +1932,7 @@ fn weather_consumption_consumes<'parse, 'output: 'parse>(
             .ok_or_else(|| {
                 nom::Err::Error(nom::error::make_error(batting_team_player, ErrorKind::Tag))
             })
-            .and_then(verify_name)?;
+            .and_then(verify_player_name)?;
         let batting_team_player = EmojiPlayer {
             emoji: batting_team_emoji,
             name: batting_team_player,
@@ -1933,7 +1952,7 @@ fn weather_consumption_consumes<'parse, 'output: 'parse>(
             .ok_or_else(|| {
                 nom::Err::Error(nom::error::make_error(pitching_team_player, ErrorKind::Tag))
             })
-            .and_then(verify_name)?;
+            .and_then(verify_player_name)?;
         let pitching_team_player = EmojiPlayer {
             emoji: pitching_team_emoji,
             name: pitching_team_player,
@@ -1980,7 +1999,7 @@ fn weather_consumption_end_contest<'parse, 'output: 'parse>(
         let (input, _) = tag(" Consumed is ").parse(input)?;
 
         let (input, winning_player) = parse_terminated("!<br>")
-            .and_then(separated_pair(emoji, tag(" "), verify_name))
+            .and_then(separated_pair(emoji, tag(" "), verify_player_name))
             .map(|(emoji, name)| EmojiPlayer { emoji, name })
             .parse(input)?;
 
@@ -2058,6 +2077,51 @@ fn weather_consumption_end_contest_tie<'parse, 'output: 'parse>(
     }
 }
 
+fn weather_consumption_end_contest_simple<'parse, 'output: 'parse>(
+) -> impl MyParser<'output, WeatherConsumptionEvents<&'output str>> + 'parse {
+    |input| {
+        let (input, winning_player) = parse_terminated(" wins the Consumption Contest with ")
+            .and_then(separated_pair(emoji, tag(" "), verify_player_name))
+            .map(|(emoji, name)| EmojiPlayer { emoji, name })
+            .parse(input)?;
+        let (input, winning_score) = u32(input)?;
+        let (input, _) = tag(" ").parse(input)?;
+        let (input, food_emoji) = opt(terminated(emoji, tag(" "))).parse(input)?;
+        let (input, food) = FoodName::parse(input)?;
+        let (input, _) = tag(" Consumed!").parse(input)?;
+        Ok((
+            input,
+            WeatherConsumptionEvents::EndContestSimple {
+                winning_score,
+                food,
+                food_emoji,
+                winning_player,
+            },
+        ))
+    }
+}
+
+fn weather_consumption_end_contest_simple_tie<'parse, 'output: 'parse>(
+) -> impl MyParser<'output, WeatherConsumptionEvents<&'output str>> + 'parse {
+    |input| {
+        let (input, _) = tag("The Consumption Contest ends in a tie at ").parse(input)?;
+        let (input, final_score) = u32(input)?;
+        let (input, _) = tag(" ").parse(input)?;
+        let (input, food_emoji) = opt(terminated(emoji, tag(" "))).parse(input)?;
+        let (input, food) = FoodName::parse(input)?;
+        let (input, _) = tag(" Consumed!").parse(input)?;
+
+        Ok((
+            input,
+            WeatherConsumptionEvents::EndContestSimpleTie {
+                final_score,
+                food,
+                food_emoji,
+            },
+        ))
+    }
+}
+
 fn weather_simulacrum<'parse, 'output: 'parse>(
 ) -> impl MyParser<'output, ParsedEventMessage<&'output str>> + 'parse {
     let f = |input| {
@@ -2116,7 +2180,7 @@ fn weather_noisy<'parse, 'output: 'parse>(
     context("Weather Noisy", f)
 }
 
-fn end_game_tokens_inner(
+fn end_game_tokens_s13(
     input: &str,
 ) -> IResult<'_, &str, (EmojiTeam<&str>, u32, EmojiTeam<&str>, u32)> {
     let (input, winning_emoji_team) = parse_terminated(" earned ").parse(input)?;
@@ -2140,23 +2204,105 @@ fn end_game_tokens_inner(
     ))
 }
 
+fn end_game_tokens_source(input: &str) -> IResult<'_, &str, EndGameIncomeSource<&str>> {
+    // Each plural must be before the corresponding singular
+    alt((
+        // "Run(s) under the Law" must be before "Run(s)"
+        (u32, preceded(tag(" Runs under the Law in inning "), u32)).map(|(amount, inning)| EndGameIncomeSource::RunsUnderTheLaw { runs: amount, inning }),
+        (u32, preceded(tag(" Run under the Law in inning "), u32)).map(|(amount, inning)| EndGameIncomeSource::RunsUnderTheLaw { runs: amount, inning }),
+        // "Run(s) scored on hits" must be before "Run(s)"
+        (u32, tag(" Runs scored on hits")).map(|(amount, _)| EndGameIncomeSource::RunsScoredOnHits { runs: amount }),
+        (u32, tag(" Run scored on a hit")).map(|(amount, _)| EndGameIncomeSource::RunsScoredOnHits { runs: amount }),
+        (u32, tag(" Runs")).map(|(amount, _)| EndGameIncomeSource::Runs { runs: amount }),
+        (u32, tag(" Run")).map(|(amount, _)| EndGameIncomeSource::Runs { runs: amount }),
+        (u32, tag(" Strikeouts")).map(|(amount, _)| EndGameIncomeSource::Strikeouts { strikeouts: amount }),
+        (u32, tag(" Strikeout")).map(|(amount, _)| EndGameIncomeSource::Strikeouts { strikeouts: amount }),
+        (u32, tag(" Wither eruptions")).map(|(amount, _)| EndGameIncomeSource::WitherEruption { eruptions: amount }),
+        (u32, tag(" Wither eruption")).map(|(amount, _)| EndGameIncomeSource::WitherEruption { eruptions: amount }),
+        (u32, tag(" Consumption Contests")).map(|(amount, _)| EndGameIncomeSource::ConsumptionContest { contests: amount }),
+        (u32, tag(" Consumption Contest")).map(|(amount, _)| EndGameIncomeSource::ConsumptionContest { contests: amount }),
+        ((parse_terminated(" and "), u32), tag(" total Runs")).map(|((weather_name, amount), _)| EndGameIncomeSource::WeatherAndRuns { weather_name, runs: amount }),
+        // This isn't pluralized properly as of s18d4 but we may as well support it if it's ever fixed
+        ((parse_terminated(" and "), u32), tag(" total Run")).map(|((weather_name, amount), _)| EndGameIncomeSource::WeatherAndRuns { weather_name, runs: amount }),
+        (u32, tag(" Double Plays")).map(|(amount, _)| EndGameIncomeSource::DoublePlays { double_plays: amount }),
+        (u32, tag(" Double Play")).map(|(amount, _)| EndGameIncomeSource::DoublePlays { double_plays: amount }),
+        (u32, tag(" Parties")).map(|(amount, _)| EndGameIncomeSource::Party { parties: amount }),
+        (u32, tag(" Party")).map(|(amount, _)| EndGameIncomeSource::Party { parties: amount }),
+        (u32, tag(" Players swept away in Flood")).map(|(amount, _)| EndGameIncomeSource::Flood { players_swept: amount }),
+        (u32, tag(" Player swept away in Flood")).map(|(amount, _)| EndGameIncomeSource::Flood { players_swept: amount }),
+    )).parse(input)
+}
+
+fn u32_separated(input: &str) -> IResult<'_, &str, u32> {
+    map_res(
+        take_while(|c: char| c.is_numeric() || c == ','),
+        |s: &str| s.replace(',', "").parse::<u32>(),
+    ).parse(input)
+}
+
+pub fn end_game_tokens_to_team_s18(
+    input: &str,
+) -> IResult<'_, &str, TeamEndGameIncome<&str>> {
+    let (input, emoji_team) = parse_terminated(" earned ").parse(input)?;
+    let (_, team) = emoji_team_eof(emoji_team)?;
+    let (input, tokens) = u32_separated.parse(input)?;
+    let (input, _) = tag(" Tokens for ").parse(input)?;
+    let (input, source) = end_game_tokens_source.parse(input)?;
+    let (input, _) = tag(".").parse(input)?;
+
+    Ok((
+        input,
+        TeamEndGameIncome {
+            team,
+            tokens,
+            source,
+        },
+    ))
+}
+
+// This also parses the <br> that separates it from the other earnings
+pub fn end_game_tokens_to_league_s18(
+    input: &str,
+) -> IResult<'_, &str, LeagueEndGameIncome<&str>> {
+    let (input, _) = tag("<br>The ").parse(input)?;
+    let (input, league_name) = parse_terminated(" Silver Spire Lottery earned ").parse(input)?;
+    let (input, tokens) = u32_separated.parse(input)?;
+    let (input, _) = tag(" Tokens from Prosperity.").parse(input)?;
+
+    Ok((
+        input,
+        LeagueEndGameIncome {
+            league_name,
+            tokens,
+        },
+    ))
+}
+
+pub fn end_game_tokens_s18(
+    input: &str,
+) -> IResult<'_, &str, (Vec<TeamEndGameIncome<&str>>, Option<LeagueEndGameIncome<&str>>)> {
+    let (input, to_team) = separated_list1(tag("<br>"), end_game_tokens_to_team_s18).parse(input)?;
+    let (input, to_league) = opt(end_game_tokens_to_league_s18).parse(input)?;
+
+    Ok((input, (to_team, to_league)))
+}
+
 fn end_game_tokens<'parse, 'output: 'parse>(
 ) -> impl MyParser<'output, ParsedEventMessage<&'output str>> + 'parse {
-    context("End game tokens", |input| {
-        let (input, (winning_team, winning_team_income, losing_team, losing_team_income)) =
-            end_game_tokens_inner.parse(input)?;
-
-        Ok((
-            input,
+    context("End game tokens", alt((
+        end_game_tokens_s13.map(|(winning_team, winning_team_income, losing_team, losing_team_income)| {
             ParsedEventMessage::EndGameIncome {
                 winning_team,
                 winning_team_income,
                 losing_team,
                 losing_team_income,
-            },
-        ))
-    })
+            }
+        }),
+        end_game_tokens_s18
+            .map(|(to_teams, to_league)| ParsedEventMessage::SourcedEndGameIncome { to_teams, to_league }),
+    )))
 }
+
 fn weather_pollen<'parse, 'output: 'parse>(
 ) -> impl MyParser<'output, ParsedEventMessage<&'output str>> + 'parse {
     let f = |input| {
@@ -2184,13 +2330,70 @@ fn weather_pollen<'parse, 'output: 'parse>(
     context("Weather Pollen", f)
 }
 
+fn weather_solar_eclipse_countdown<'parse, 'output: 'parse>(
+) -> impl MyParser<'output, ParsedEventMessage<&'output str>> + 'parse {
+    let f = |input| {
+        let (input, _) = tag("⚫ The Solar Eclipse will reach Totality in ").parse(input)?;
+        let (input, seconds_until_totality) = u32.parse(input)?;
+        let (input, _) = tag(if seconds_until_totality == 1 { " second" } else { " seconds" }).parse(input)?;
+
+        Ok((
+            input,
+            ParsedEventMessage::SolarEclipseCountdown {
+                seconds_until_totality,
+            },
+        ))
+    };
+
+    context("Weather SolarEclipseCountdown", f)
+}
+
+fn weather_solar_eclipse<'parse, 'output: 'parse>(
+    parsing_context: &'parse ParsingContext<'parse>,
+) -> impl MyParser<'output, ParsedEventMessage<&'output str>> + 'parse {
+    let loom = |input| {
+        let (input, _) = tag("⚫ The Solar Eclipse looms overhead. Players stop to gaze.").parse(input)?;
+        Ok((input, ParsedEventMessage::SolarEclipseLooms))
+    };
+
+    let look = |input| {
+        let (input, player_emoji_name) = parse_terminated(" looked at the Solar Eclipse for ").parse(input)?;
+        let (_, player) = either_team_emoji_player_eof(parsing_context).parse(player_emoji_name)?;
+        let (input, seconds_looked) = u32.parse(input)?;
+        let (input, _) = tag(if seconds_looked == 1 { " second." } else { " seconds." }).parse(input)?;
+        Ok((input, ParsedEventMessage::SolarEclipsePlayerLooked {
+            player,
+            seconds_looked,
+        }))
+    };
+
+    let eclipsed = |input| {
+        let (input, player_emoji_name) = parse_terminated(" was ⚫ Eclipsed!").parse(input)?;
+        let (_, player) = either_team_emoji_player_eof(parsing_context).parse(player_emoji_name)?;
+        Ok((input, ParsedEventMessage::SolarEclipsePlayerEclipsed { player }))
+    };
+
+    context("Weather SolarEclipse", alt((loom, look, eclipsed)))
+}
+
+fn weather_judgment<'parse, 'output: 'parse>(
+) -> impl MyParser<'output, ParsedEventMessage<&'output str>> + 'parse {
+    context("Weather Judgment", |input| {
+        let (input, _) = tag("ROBO-UMP: \"LAW: ").parse(input)?;
+        let (input, law) = parse_terminated(".\"").parse(input)?;
+        Ok((input, ParsedEventMessage::JudgmentLaw {
+            law,
+        }))
+    })
+}
+
 #[cfg(test)]
 mod test {
     use nom::{Finish, Parser};
 
     use crate::{
         enums::{Base, BaseNameVariant, Day, Distance, FairBallType, Place},
-        nom_parsing::{shared::verify_name, ParsingContext},
+        nom_parsing::{shared::verify_player_name, ParsingContext},
         parsed_event::{EmojiTeam, PlacedPlayer, RunnerAdvance, RunnerOut},
         ParsedEventMessage, UnparsingContext,
     };
@@ -2333,19 +2536,19 @@ mod test {
 
     #[test]
     fn stanley_demir_i() {
-        assert_eq!(verify_name("Stanley Demir I"), Ok(("", "Stanley Demir I")))
+        assert_eq!(verify_player_name("Stanley Demir I"), Ok(("", "Stanley Demir I")))
     }
 
     #[test]
     fn dr_connor() {
-        assert!(verify_name("Dr").is_err());
-        assert!(verify_name("Dr. Connor").is_ok());
+        assert!(verify_player_name("Dr").is_err());
+        assert!(verify_player_name("Dr. Connor").is_ok());
     }
 
     #[test]
     fn cecilia_st_galentines() {
-        assert!(verify_name("Cecilia St").is_err());
-        assert!(verify_name("Cecilia St. Galentines").is_ok());
+        assert!(verify_player_name("Cecilia St").is_err());
+        assert!(verify_player_name("Cecilia St. Galentines").is_ok());
     }
 
     #[test]

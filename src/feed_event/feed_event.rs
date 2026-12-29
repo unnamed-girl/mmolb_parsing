@@ -78,6 +78,20 @@ pub struct FeedEvent {
     )]
     pub legacy_source: AddedLaterResult<FeedEventLegacySource>,
 
+    // These were added in the feed event api change
+    #[serde_as(as = "SometimesMissingHelper<_>")]
+    #[serde(
+        default = "SometimesMissingHelper::default_result",
+        skip_serializing_if = "AddedLaterResult::is_err"
+    )]
+    pub subject_id: AddedLaterResult<String>,
+    #[serde_as(as = "SometimesMissingHelper<_>")]
+    #[serde(
+        default = "SometimesMissingHelper::default_result",
+        skip_serializing_if = "AddedLaterResult::is_err"
+    )]
+    pub subject_type: AddedLaterResult<String>,
+
     #[serde(flatten, deserialize_with = "extra_fields_deserialize")]
     pub extra_fields: serde_json::Map<String, serde_json::Value>,
 }
